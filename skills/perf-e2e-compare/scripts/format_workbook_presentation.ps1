@@ -6,6 +6,10 @@ param(
   [Parameter(Mandatory=$true)][string]$OutputPath
 )
 $ErrorActionPreference='Stop'
+if ($PSVersionTable.PSEdition -eq 'Desktop' -and ($core = Get-Command pwsh.exe -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1)) {
+ & (Join-Path $PSScriptRoot 'invoke_excel_core.ps1') -Executable $core.Source -ScriptPath $PSCommandPath -BoundParameters $PSBoundParameters
+ return
+}
 $inputFile=[IO.Path]::GetFullPath($WorkbookPath)
 $jsonFile=[IO.Path]::GetFullPath($PresentationPath)
 $outputFile=[IO.Path]::GetFullPath($OutputPath)
@@ -29,6 +33,17 @@ function Get-Sha256([string]$path){
 $sourceHash=Get-Sha256 $inputFile
 $jsonHash=Get-Sha256 $jsonFile
 $config=Get-Content -LiteralPath $jsonFile -Encoding UTF8 -Raw | ConvertFrom-Json
+if (@($config.sheets | ForEach-Object { $_.scenarios } |
+        Where-Object { $null -ne $_ -and $null -ne $_.PSObject.Properties['features'] }).Count) {
+ $featureConfig=Join-Path ([IO.Path]::GetTempPath()) ('perf-features-'+[Guid]::NewGuid().ToString('N')+'.json')
+ try {
+  & python -X utf8 (Join-Path $PSScriptRoot 'perf_feature_names.py') --presentation $jsonFile --output $featureConfig
+  if ($LASTEXITCODE -ne 0) { throw 'Invalid structured acceleration features.' }
+  $config=Get-Content -LiteralPath $featureConfig -Encoding UTF8 -Raw | ConvertFrom-Json
+ } finally {
+  if ([IO.File]::Exists($featureConfig)) { [IO.File]::Delete($featureConfig) }
+ }
+}
 function Has($o,[string]$name){return ($null -ne $o.PSObject.Properties[$name])}
 function Check-Keys($o,[string[]]$allowed,[string]$label){
  if($null -eq $o -or $o -is [string] -or $o -is [array] -or $o -isnot [pscustomobject]){throw "$label must be an object."}
@@ -128,7 +143,9 @@ function Signature($ws,[int]$row,[int]$col){
 $expected=@{};$allowedTextFormat=@{};$allowedFill=@{};$layout=@{};$summary=New-Object System.Collections.Generic.List[string]
 try{
  $excel=New-Object -ComObject Excel.Application
- [uint32]$pidNew=0;[void][PresentationExcelPid]::GetWindowThreadProcessId([IntPtr]$excel.Hwnd,[ref]$pidNew)
+  # IDispatch remains usable even when a legacy Windows PowerShell Excel type library is broken.
+  $window=$excel.GetType().InvokeMember('Hwnd','GetProperty',$null,$excel,$null)
+  [uint32]$pidNew=0;[void][PresentationExcelPid]::GetWindowThreadProcessId([IntPtr]$window,[ref]$pidNew)
  if($pidNew -eq 0 -or $pidNew -in $beforeIds){throw 'Could not create a private Excel instance.'}
  $pidOwned=[int]$pidNew;$owned=$true;$excel.Visible=$false;$excel.DisplayAlerts=$false
  Write-Output ('OWNED_EXCEL_PID='+$pidOwned)
@@ -146,7 +163,7 @@ try{
    try{$ws=$dst.Worksheets.Item([string]$spec.sheet)}catch{throw "Worksheet not found: $($spec.sheet)"}
    $u=$ws.UsedRange
    try{$lastRow=[int]$u.Row+[int]$u.Rows.Count-1;$lastCol=[int]$u.Column+[int]$u.Columns.Count-1}finally{Release $u}
-   if($lastRow -lt 2 -or $lastRow -gt 1000 -or $lastCol -lt 22 -or $lastCol -gt 26){throw "Unexpected data table dimensions for $($spec.sheet)."}
+    if($lastRow -lt 2 -or $lastRow -gt 1000 -or $lastCol -lt 21 -or $lastCol -gt 26){throw "Unexpected data table dimensions for $($spec.sheet)."}
    if(Has $spec 'scenarios'){foreach($scenario in $spec.scenarios){if(Has $scenario 'tpot_limit_ms'){Check-SlaHeaders $ws;break}}}
    $layout[[string]$spec.sheet]=@{LastRow=$lastRow;Width=$null;Height=$null}
    if(Has $spec 'software_column_width'){$column=$ws.Columns.Item(5);try{$column.ColumnWidth=[double]$spec.software_column_width;$layout[[string]$spec.sheet].Width=[double]$column.ColumnWidth}finally{Release $column}}
@@ -308,7 +325,7 @@ try{
  try{
   if($null -ne $dst){try{$dst.Close($false)}catch{};Release $dst}
   if($null -ne $src){try{$src.Close($false)}catch{};Release $src}
-  if($null -ne $excel){if($owned){$excel.Quit()};Release $excel}
+   if($null -ne $excel){try{if($owned){[void]$excel.GetType().InvokeMember('Quit','InvokeMethod',$null,$excel,$null)}}finally{Release $excel}}
   [GC]::Collect();[GC]::WaitForPendingFinalizers();[GC]::Collect()
   if($owned){
    for($i=0;$i -lt 15 -and (Get-Process -Id $pidOwned -ErrorAction SilentlyContinue);$i++){Start-Sleep -Milliseconds 500}

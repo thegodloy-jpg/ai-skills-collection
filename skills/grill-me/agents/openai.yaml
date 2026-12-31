@@ -1,5 +1,5 @@
 interface:
   display_name: "Grill Me"
-  short_description: "Sharpen a plan through interview"
+  short_description: "通过逐轮追问审视计划与设计，厘清关键假设、风险和待定决策"
 policy:
   allow_implicit_invocation: false

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "snapshot_date": "2026-11-07",
+  "snapshot_date": "2027-01-01",
   "repository": "https://github.com/thegodloy-jpg/ai-skills-collection",
   "skills": [
     {
@@ -22,10 +22,13 @@
       "original_files_sha256": {
         "SKILL.md": "3a7520e64de2dfaa516b6721c001e84e06e3c06a187b82af029ae721540ebfac"
       },
-      "changes": [],
+      "changes": [
+        "Applied Chinese descriptions from the local installation in agents/openai.yaml, SKILL.md."
+      ],
       "files_sha256": {
+        "agents/openai.yaml": "df239fabd5a5889431c7d0ae803e25805aabccee74145d784b2e81c956148d71",
         "LICENSE.txt": "014bb31e83d5c2e76aea1cc6e82217346ab41362f32cb355ad0f5c10aa0aeaff",
-        "SKILL.md": "3a7520e64de2dfaa516b6721c001e84e06e3c06a187b82af029ae721540ebfac"
+        "SKILL.md": "b6d60f0753d54cacb459ff0451e8782e1c8476026cc83412cb189c6c9b5a4815"
       }
     },
     {
@@ -45,20 +48,53 @@
       "dependencies": [],
       "explicit_invocation_only": false,
       "original_files_sha256": {
-        "SKILL.md": "edec2901460a833cc8856b0d2b73115b189a9104c6a1362b3629834a936b5300",
-        "agents/openai.yaml": "2289cb200ad49f9baa41dce696469ceb3c7d3003f34308a764642dd007360838",
+        "SKILL.md": "d2dba8638a4fa5cad4aaea93b514ed0c655245f31ed71a6e0c4c732091892a87",
+        "agents/openai.yaml": "fc7416da73350bec1853549bf81b9c9ba8eb430dd08e18fdb064d05b7df8fa36",
         "assets/concise-learning-guide.md": "4dfb633c757fb772dc3408039ece0145acce784e6af8334950d36d1269864450",
         "references/decomposition-patterns.md": "8873701e59f8d2e9082af62ccd09509ab32de66d8c5894d2d0498f4b8ffd0055",
         "scripts/validate_markdown.py": "8e6703d67707df7d33231d56cfc5905026db8138533e1db54d326ba17f4d7c93"
       },
-      "changes": [],
+      "changes": [
+        "Applied Chinese descriptions from the local installation in agents/openai.yaml, SKILL.md."
+      ],
       "files_sha256": {
-        "agents/openai.yaml": "2289cb200ad49f9baa41dce696469ceb3c7d3003f34308a764642dd007360838",
+        "agents/openai.yaml": "3d341738443ccd79f731f148fa48b9d6ec9e21d3b4dc9276ed15729223e3f67f",
         "assets/concise-learning-guide.md": "4dfb633c757fb772dc3408039ece0145acce784e6af8334950d36d1269864450",
         "LICENSE.txt": "43aa5fa9a084e485ef0fb2c3eed89d28e61306c2cd14cb9a6eca24eac43dfa28",
         "references/decomposition-patterns.md": "8873701e59f8d2e9082af62ccd09509ab32de66d8c5894d2d0498f4b8ffd0055",
         "scripts/validate_markdown.py": "8e6703d67707df7d33231d56cfc5905026db8138533e1db54d326ba17f4d7c93",
-        "SKILL.md": "edec2901460a833cc8856b0d2b73115b189a9104c6a1362b3629834a936b5300"
+        "SKILL.md": "d2dba8638a4fa5cad4aaea93b514ed0c655245f31ed71a6e0c4c732091892a87"
+      }
+    },
+    {
+      "id": "caveman",
+      "name": "caveman",
+      "scope": "user",
+      "distribution": "bundled",
+      "description": "按指定精简程度压缩答复，保留技术信息和必要说明",
+      "path": "skills/caveman",
+      "license": "Apache-2.0",
+      "source": {
+        "kind": "upstream-pinned",
+        "url": "https://github.com/JuliusBrussee/caveman",
+        "path": "skills/caveman",
+        "ref": "c5c726eb6c838c476b2f92bbc87e9e732a27992b"
+      },
+      "dependencies": [],
+      "explicit_invocation_only": false,
+      "original_files_sha256": {
+        "README.md": "11ce5e7ecd69721e51dc8c687131f08ed80529adf20a5213c5a6cd0a5b7afd3e",
+        "SKILL.md": "c056151d372213456186a6abbd20480215051888c97908e7f54046f59ad087e9"
+      },
+      "changes": [
+        "Included upstream LICENSE, LICENSE-MIT and NOTICE. Linked the standalone README to the pinned upstream overview."
+      ],
+      "files_sha256": {
+        "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "LICENSE-MIT": "5eb826cd03151bcc7cce3f80d40e87733237fedfc6c36d6908aca5fd650a0bdb",
+        "NOTICE": "20112dc6e62e91da4f03c29fd10cfa41743a9c526389fdf1396c3649c18216fc",
+        "README.md": "2d2853ad68f3e57b8ff9c75c9ee791285b223235913efa67eaa552dfaffe566d",
+        "SKILL.md": "c056151d372213456186a6abbd20480215051888c97908e7f54046f59ad087e9"
       }
     },
     {
@@ -116,13 +152,15 @@
         "SKILL.md": "2c20617f87ec8af6a434859f381b2f061a69b530444e74eb39e78bb016a6d1e2",
         "agents/openai.yaml": "edebc9e4fcfe102114012575eaa9600b9b5fd08c311664f389c36e7bc717740f"
       },
-      "changes": [],
+      "changes": [
+        "Applied Chinese descriptions from the local installation in agents/openai.yaml, SKILL.md."
+      ],
       "files_sha256": {
-        "agents/openai.yaml": "edebc9e4fcfe102114012575eaa9600b9b5fd08c311664f389c36e7bc717740f",
+        "agents/openai.yaml": "0c5b0c71a66661c14fe141b667c086662d37f4d8ce674d738c384a3c1ca0bf71",
         "DEEPENING.md": "f3dd099ce99289bd213914d8ee3e2429b78309c3957ca4583f7659551b1d53c1",
         "DESIGN-IT-TWICE.md": "52b52e75655a27aea59c6966b410bac82448968ad46ef1ebb9f07c274e3ae010",
         "LICENSE.txt": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5",
-        "SKILL.md": "2c20617f87ec8af6a434859f381b2f061a69b530444e74eb39e78bb016a6d1e2"
+        "SKILL.md": "242f247b364c7efa5a444a30ebf33e801abe9df5ca1069f19dd57c72c47d4d68"
       }
     },
     {
@@ -143,13 +181,15 @@
       "explicit_invocation_only": false,
       "original_files_sha256": {
         "SKILL.md": "974725393f98804d709c684bac1e00426ec5522c1093733efa890af22d34e177",
-        "agents/openai.yaml": "bb49cc41b98af8f4735638d8f6b0645553cf8f358cfd14d7cdcf4e32d63d759b",
+        "agents/openai.yaml": "3ef6a1154ba6424ea2229dc0023e4a815f3718b90b6d7a0276794f28ab5bee64",
         "references/deepseek.md": "7cbe61ef470533df7661d75cc7964874705ab6658117502d25ee60c37ff3d48d",
         "scripts/verify_claude_api.py": "1336405e0aac1fa3ded0bec3d0d7a52c3c15ac305200e7f4523d50df7847abab"
       },
-      "changes": [],
+      "changes": [
+        "Applied Chinese descriptions from the local installation in agents/openai.yaml."
+      ],
       "files_sha256": {
-        "agents/openai.yaml": "bb49cc41b98af8f4735638d8f6b0645553cf8f358cfd14d7cdcf4e32d63d759b",
+        "agents/openai.yaml": "6f13ecae55f1b8096f60255ffe30c3a5f1762fdebd2616e4dbc8331ecae6620a",
         "LICENSE.txt": "43aa5fa9a084e485ef0fb2c3eed89d28e61306c2cd14cb9a6eca24eac43dfa28",
         "references/deepseek.md": "7cbe61ef470533df7661d75cc7964874705ab6658117502d25ee60c37ff3d48d",
         "scripts/verify_claude_api.py": "1336405e0aac1fa3ded0bec3d0d7a52c3c15ac305200e7f4523d50df7847abab",
@@ -214,13 +254,15 @@
         "SKILL.md": "7b925d7b1e341a2eeae33ad68a8a8c0ab889a38ddd22a7598e4c240e5a7556a3",
         "agents/openai.yaml": "f6bf2aa996c6e6f53fdd0708e18a0d16a56aed8322cca59fedbe3c0d2c75f06b"
       },
-      "changes": [],
+      "changes": [
+        "Applied Chinese descriptions from the local installation in agents/openai.yaml, SKILL.md."
+      ],
       "files_sha256": {
         "ADR-FORMAT.md": "944c92aa790e8fbdc9199640b170979abb8a34ba8d0fe18c2a01a63bce140ca0",
-        "agents/openai.yaml": "f6bf2aa996c6e6f53fdd0708e18a0d16a56aed8322cca59fedbe3c0d2c75f06b",
+        "agents/openai.yaml": "05db15dfa3d8ca566b3eea5149b857e19eafe9a904e86adc6e9241bae26428cb",
         "GLOSSARY-FORMAT.md": "21dcc40cdec8e151a829b98ab1517c1867bc444e3665134a98c6983411996801",
         "LICENSE.txt": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5",
-        "SKILL.md": "7b925d7b1e341a2eeae33ad68a8a8c0ab889a38ddd22a7598e4c240e5a7556a3"
+        "SKILL.md": "67143ca517b027c8c9287a07ca0a72ff242a682e387438cef5360452784b6557"
       }
     },
     {
@@ -269,10 +311,13 @@
       "original_files_sha256": {
         "SKILL.md": "c00eeea0e13e74fe4a9d84ba0a8542205a1b736d65f13134fe1a6647eb14976f"
       },
-      "changes": [],
+      "changes": [
+        "Applied Chinese descriptions from the local installation in agents/openai.yaml, SKILL.md."
+      ],
       "files_sha256": {
+        "agents/openai.yaml": "f6541a1ea3f76d7650a1c650129b17b622c2d78dcd8ae4c1f83b58cdf76d2e48",
         "LICENSE.txt": "661142e53c313d2bb5e1b055f5c0a39001450ff1b5e27b89dc4bc7de9a6352ca",
-        "SKILL.md": "c00eeea0e13e74fe4a9d84ba0a8542205a1b736d65f13134fe1a6647eb14976f",
+        "SKILL.md": "8a5b50b5901096089c5728c25467f51e5f5d79fe3c63f508c9c37adfa86fcff3",
         "ThirdPartyNoticeText.txt": "ad017718e485f2d634341e32e91c4e48feee89db01f04b17e4db6c4c912339a6"
       }
     },
@@ -296,10 +341,13 @@
         "LICENSE.txt": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
         "SKILL.md": "d91970639e9f5c37682ac7ab60094d35f1c7c1f38d731bd56396563aee10c1d3"
       },
-      "changes": [],
+      "changes": [
+        "Applied Chinese descriptions from the local installation in agents/openai.yaml, SKILL.md."
+      ],
       "files_sha256": {
+        "agents/openai.yaml": "5e0e873284fb7f150e79c5bc0be0e3fc46842c759c4eda2b0f17197a2856b5bd",
         "LICENSE.txt": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
-        "SKILL.md": "d91970639e9f5c37682ac7ab60094d35f1c7c1f38d731bd56396563aee10c1d3"
+        "SKILL.md": "f7212cdfd57e44484ce6699a575a05bd128b5b2d16f6d3e8710e808e395d58a9"
       }
     },
     {
@@ -324,11 +372,13 @@
         "SKILL.md": "caaf8b8de1684f96e26b28f3c29189db5c89cce4b73e1c93d86164f66ef88637",
         "agents/openai.yaml": "c061e39c3e0f9d865fb1b97556d485704af2a8a58f4b8221a8917a5c2074a32b"
       },
-      "changes": [],
+      "changes": [
+        "Applied Chinese descriptions from the local installation in agents/openai.yaml, SKILL.md."
+      ],
       "files_sha256": {
-        "agents/openai.yaml": "c061e39c3e0f9d865fb1b97556d485704af2a8a58f4b8221a8917a5c2074a32b",
+        "agents/openai.yaml": "1b582ef98db8195dde4c473b5a9b22a3a2cfbcaeb3666a879870a3d34b5fe92a",
         "LICENSE.txt": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5",
-        "SKILL.md": "caaf8b8de1684f96e26b28f3c29189db5c89cce4b73e1c93d86164f66ef88637"
+        "SKILL.md": "467db5686cbf8af0876a117cef8be7c5ae480be2859e3341ddb939332e7d9cca"
       }
     },
     {
@@ -354,11 +404,13 @@
         "SKILL.md": "7de372c13488f1ee96cc11cd8907b56b6809cc93eef776eeddd37de6b6cbe3fe",
         "agents/openai.yaml": "94cd0ab161fb468a836349f5ed482ba58ce8e709a05c57ce533d739dbd35cca9"
       },
-      "changes": [],
+      "changes": [
+        "Applied Chinese descriptions from the local installation in agents/openai.yaml, SKILL.md."
+      ],
       "files_sha256": {
-        "agents/openai.yaml": "94cd0ab161fb468a836349f5ed482ba58ce8e709a05c57ce533d739dbd35cca9",
+        "agents/openai.yaml": "6ecc96a366cd45122c273eaac700047b5fe1ec165b2049f718e143a7080bc1bb",
         "LICENSE.txt": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5",
-        "SKILL.md": "7de372c13488f1ee96cc11cd8907b56b6809cc93eef776eeddd37de6b6cbe3fe"
+        "SKILL.md": "415b120969dd7fd44a4ae77e55e7c26a0ee2438d7ee3c51da6bd3f6a25a94b49"
       }
     },
     {
@@ -381,11 +433,13 @@
         "SKILL.md": "befdff1e27a1dfe2a294d5871169ac1afe16d983911daa4f32627514a48c1e15",
         "agents/openai.yaml": "1411d7df7d99b7e621a1ff8283c8133cc2464be63d064e52d8ce169c6800ee9b"
       },
-      "changes": [],
+      "changes": [
+        "Applied Chinese descriptions from the local installation in agents/openai.yaml, SKILL.md."
+      ],
       "files_sha256": {
-        "agents/openai.yaml": "1411d7df7d99b7e621a1ff8283c8133cc2464be63d064e52d8ce169c6800ee9b",
+        "agents/openai.yaml": "d180dce46996ebd44b03db42edc937b11fcfdda21cb53cf0419bb33cc33d3904",
         "LICENSE.txt": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5",
-        "SKILL.md": "befdff1e27a1dfe2a294d5871169ac1afe16d983911daa4f32627514a48c1e15"
+        "SKILL.md": "b2e604d40b4f36ca18d3ab509ff36594562f6d98dd9790319877d183159c7452"
       }
     },
     {
@@ -408,11 +462,59 @@
         "SKILL.md": "4cbb043950dad2ffd3662ff1a5a0b51ae676004b5cae10e3787e8ee7a4ee69d3",
         "agents/openai.yaml": "5c479fd562c691851690e8b18c8501045bef0943c10743d636b2fae26add1d28"
       },
-      "changes": [],
+      "changes": [
+        "Applied Chinese descriptions from the local installation in agents/openai.yaml, SKILL.md."
+      ],
       "files_sha256": {
-        "agents/openai.yaml": "5c479fd562c691851690e8b18c8501045bef0943c10743d636b2fae26add1d28",
+        "agents/openai.yaml": "37f0bae2efa85ac46a193f901cd4d64a99d308c4f3fadb2e0da74e99af605ddc",
         "LICENSE.txt": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5",
-        "SKILL.md": "4cbb043950dad2ffd3662ff1a5a0b51ae676004b5cae10e3787e8ee7a4ee69d3"
+        "SKILL.md": "61f6ddf8523acd0a356a4c8de029d0d1d671e3541a4165fc600a91ced90a5e55"
+      }
+    },
+    {
+      "id": "html-ppt-report",
+      "name": "html-ppt-report",
+      "scope": "user",
+      "distribution": "bundled",
+      "description": "制作离线 HTML 汇报页和同版式可编辑 PPT，校验内容与版式",
+      "path": "skills/html-ppt-report",
+      "license": "MIT",
+      "source": {
+        "kind": "owner-supplied",
+        "url": "https://github.com/thegodloy-jpg/ai-skills-collection",
+        "path": null,
+        "ref": null
+      },
+      "dependencies": [],
+      "explicit_invocation_only": false,
+      "original_files_sha256": {
+        "agents/openai.yaml": "2860587964c43224fd35a2c8b26be11144a14c426784b69a97c63c22facc1f94",
+        "assets/pptx_kit.py": "87445b8a216270e64b8c2c5714bb03bbc7feeb557ee79a65c1641d48bb8fe1ab",
+        "assets/report-template.html": "eba15c404fd68982158ec1d8372b7fa6a61ad339ac6131b0fb59b23be54a5ed8",
+        "references/content-formatting.md": "d9cd09f2daaa08ea7c5a756fad0758245fd7a3cdbaa9c475f67ccee270ec6160",
+        "references/design-system.md": "99839f7521d6a197572df28b25c64bf16b5eb070e6b9219fecc398ecc59b15c3",
+        "references/html-playbook.md": "a75612cd8dd7909a1a35ea399410727ca5b8ac05484595b2efab2caf8a3d6e9d",
+        "references/pptx-playbook.md": "be28b63a5e815e1439700aea6a27b362ee7e310957307a45295e94650ea71092",
+        "scripts/check_deck.py": "c8dc859b48e0d3c9b1074522471ecea716f51299d49cc4be4e7b54775f589f1c",
+        "scripts/verify_html.py": "31a2ef25682964fef27aa1f20c0859d722d2f2bb81ec1a0e0943616282318b98",
+        "SKILL.md": "07bbc420de3458e90d23093b6eafbbf829774c7c0f881196cd6b0324f8aae466"
+      },
+      "changes": [
+        "Included the collection MIT license for the owner-supplied local snapshot.",
+        "Removed example identifiers and precise timestamps and used synthetic reporting examples in references/content-formatting.md."
+      ],
+      "files_sha256": {
+        "agents/openai.yaml": "2860587964c43224fd35a2c8b26be11144a14c426784b69a97c63c22facc1f94",
+        "assets/pptx_kit.py": "87445b8a216270e64b8c2c5714bb03bbc7feeb557ee79a65c1641d48bb8fe1ab",
+        "assets/report-template.html": "eba15c404fd68982158ec1d8372b7fa6a61ad339ac6131b0fb59b23be54a5ed8",
+        "LICENSE.txt": "43aa5fa9a084e485ef0fb2c3eed89d28e61306c2cd14cb9a6eca24eac43dfa28",
+        "references/content-formatting.md": "a741dfc4867ca8a330c328db41df280b595b2b61d2d50e8a9d1ed3b3d77cbdd0",
+        "references/design-system.md": "99839f7521d6a197572df28b25c64bf16b5eb070e6b9219fecc398ecc59b15c3",
+        "references/html-playbook.md": "a75612cd8dd7909a1a35ea399410727ca5b8ac05484595b2efab2caf8a3d6e9d",
+        "references/pptx-playbook.md": "be28b63a5e815e1439700aea6a27b362ee7e310957307a45295e94650ea71092",
+        "scripts/check_deck.py": "c8dc859b48e0d3c9b1074522471ecea716f51299d49cc4be4e7b54775f589f1c",
+        "scripts/verify_html.py": "31a2ef25682964fef27aa1f20c0859d722d2f2bb81ec1a0e0943616282318b98",
+        "SKILL.md": "07bbc420de3458e90d23093b6eafbbf829774c7c0f881196cd6b0324f8aae466"
       }
     },
     {
@@ -588,12 +690,14 @@
         "SKILL.md": "552240a5ab5cec6b67c15dd1ad6e9f6962b1bca6ce870059a8c2713760c20392",
         "agents/openai.yaml": "c8cb20f68ebf0edb4e497bc11ae5fcaa196004e661cd189015b04f4109ced7f1"
       },
-      "changes": [],
+      "changes": [
+        "Applied Chinese descriptions from the local installation in agents/openai.yaml, SKILL.md."
+      ],
       "files_sha256": {
-        "agents/openai.yaml": "c8cb20f68ebf0edb4e497bc11ae5fcaa196004e661cd189015b04f4109ced7f1",
+        "agents/openai.yaml": "6d58e4586d95796abf190f6673a0747437a3535ce5bfec40838e801694a6e986",
         "HTML-REPORT.md": "581e8bb5a521e46bbda8ca7e19b15948bed882187108092ebb90c62513b77528",
         "LICENSE.txt": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5",
-        "SKILL.md": "552240a5ab5cec6b67c15dd1ad6e9f6962b1bca6ce870059a8c2713760c20392"
+        "SKILL.md": "aeea42d93e299b35cd7937de97583a4ed57effb60a8e13e97c81660585d3deae"
       }
     },
     {
@@ -699,9 +803,11 @@
         "SKILL.md": "096054c6b39229544c6ee74dd3728642c985914b4d95345f4dec4278620167ea"
       },
       "changes": [
-        "Added collection-context notice to README.md"
+        "Added collection-context notice to README.md",
+        "Applied Chinese descriptions from the local installation in agents/openai.yaml."
       ],
       "files_sha256": {
+        "agents/openai.yaml": "0bbdc134f2a3b1efb9b84eeef629ced037597ec889398c55f3f97b5ba1e27aa3",
         "LICENSE-BOOK.txt": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411",
         "LICENSE.txt": "b5637b996d72e74dac01e8799701ff6440b5a979cd15a29ac120e7ae57963c67",
         "README.md": "91e175fc8154c6aa7f7b89c106c44333834d44f16874223a1b7d0a294dedd4e6",
@@ -709,11 +815,134 @@
       }
     },
     {
+      "id": "long-task-control",
+      "name": "long-task-control",
+      "scope": "user",
+      "distribution": "bundled",
+      "description": "维护长任务的目标、约束、检查点和验收条件",
+      "path": "skills/long-task-control",
+      "license": "MIT",
+      "source": {
+        "kind": "owner-supplied",
+        "url": "https://github.com/thegodloy-jpg/ai-skills-collection",
+        "path": null,
+        "ref": null
+      },
+      "dependencies": [],
+      "explicit_invocation_only": false,
+      "original_files_sha256": {
+        "agents/openai.yaml": "8385e488675e741aa7b84886d8c8e2eaa83d1fa46ad2e1f4ccd4fe70b811c639",
+        "assets/checkpoint-template.json": "2260fc86e6aa8b6fc7aae98b2de622e7d311426a5181225f02248f2672e7a467",
+        "assets/task-template.json": "636365104c5372bc2613dfccb650bd0694ffa8f0f3e0aefdc6f7a028b98c9b45",
+        "references/usage.md": "4aae92e1602e96e42f427f774f88cff3acb099f1c3610c65d7d06fd18dbc45a8",
+        "scripts/taskctl.py": "35349ca1fe781d367f75117d88cb632cf2d3e3bb942eedc7246fede3fae45f05",
+        "SKILL.md": "74a9d8859b6a9c67ecb3a2eb06df2e9636dd4df9a70a882355645236afbf0786"
+      },
+      "changes": [
+        "Included the collection MIT license for the owner-supplied local snapshot.",
+        "Normalized text line endings to LF, retaining UTF-8 BOM where present."
+      ],
+      "files_sha256": {
+        "agents/openai.yaml": "8385e488675e741aa7b84886d8c8e2eaa83d1fa46ad2e1f4ccd4fe70b811c639",
+        "assets/checkpoint-template.json": "2260fc86e6aa8b6fc7aae98b2de622e7d311426a5181225f02248f2672e7a467",
+        "assets/task-template.json": "636365104c5372bc2613dfccb650bd0694ffa8f0f3e0aefdc6f7a028b98c9b45",
+        "LICENSE.txt": "43aa5fa9a084e485ef0fb2c3eed89d28e61306c2cd14cb9a6eca24eac43dfa28",
+        "references/usage.md": "37a9c96b44a9967b603d1140c3ae23f396cacb7641b58ebc4fea5884d0f7115e",
+        "scripts/taskctl.py": "35349ca1fe781d367f75117d88cb632cf2d3e3bb942eedc7246fede3fae45f05",
+        "SKILL.md": "74a9d8859b6a9c67ecb3a2eb06df2e9636dd4df9a70a882355645236afbf0786"
+      }
+    },
+    {
+      "id": "long-task-review",
+      "name": "long-task-review",
+      "scope": "user",
+      "distribution": "bundled",
+      "description": "独立复核长任务的方向、证据与阶段验收",
+      "path": "skills/long-task-review",
+      "license": "MIT",
+      "source": {
+        "kind": "owner-supplied",
+        "url": "https://github.com/thegodloy-jpg/ai-skills-collection",
+        "path": null,
+        "ref": null
+      },
+      "dependencies": [
+        "long-task-control"
+      ],
+      "explicit_invocation_only": false,
+      "original_files_sha256": {
+        "agents/openai.yaml": "e75e479deeeb458fed1309b7e4cecc2c0544900b8cf1c2b4f74b8c665db9757f",
+        "references/usage.md": "4fcf6b082bf7af77b359b581292c2ae00ab367b28a5058e8b733ddb8daf7bf53",
+        "scripts/claude_review.py": "5fbe0f8335f4cf1135ac8f9d1e45e9056977798c751b312b4abe343668186cda",
+        "scripts/reviewctl.py": "32003d9f068f92c3e3e9bf107678ea316540c07dd10257d1da8bbc163f8472f3",
+        "scripts/schedule-review.ps1": "6b0293ea14b54608dafd4c5a08db66031a398681a064577fa60c88d87c1a94a8",
+        "scripts/test_workflow.py": "91eee39be1454889df604557ece451e24b4e0cd4403b593776df8d2e52c23da7",
+        "SKILL.md": "ccc9a7c91df502bca1b8b55a43e77495609eb7fe1063b3027a1e24fa3fc7812f"
+      },
+      "changes": [
+        "Included the collection MIT license for the owner-supplied local snapshot.",
+        "Normalized text line endings to LF, retaining UTF-8 BOM where present."
+      ],
+      "files_sha256": {
+        "agents/openai.yaml": "e75e479deeeb458fed1309b7e4cecc2c0544900b8cf1c2b4f74b8c665db9757f",
+        "LICENSE.txt": "43aa5fa9a084e485ef0fb2c3eed89d28e61306c2cd14cb9a6eca24eac43dfa28",
+        "references/usage.md": "4fcf6b082bf7af77b359b581292c2ae00ab367b28a5058e8b733ddb8daf7bf53",
+        "scripts/claude_review.py": "5fbe0f8335f4cf1135ac8f9d1e45e9056977798c751b312b4abe343668186cda",
+        "scripts/reviewctl.py": "32003d9f068f92c3e3e9bf107678ea316540c07dd10257d1da8bbc163f8472f3",
+        "scripts/schedule-review.ps1": "6b0293ea14b54608dafd4c5a08db66031a398681a064577fa60c88d87c1a94a8",
+        "scripts/test_workflow.py": "b2346a2051c696b57f3c08cb07ac962bcfea5da55b1cd574d7a9cafd6765aadf",
+        "SKILL.md": "ccc9a7c91df502bca1b8b55a43e77495609eb7fe1063b3027a1e24fa3fc7812f"
+      }
+    },
+    {
+      "id": "ocra-review",
+      "name": "ocra-review",
+      "scope": "user",
+      "distribution": "bundled",
+      "description": "用 Ocra 在隔离副本中审查代码、方案和技术结论",
+      "path": "skills/ocra-review",
+      "license": "MIT",
+      "source": {
+        "kind": "owner-supplied",
+        "url": "https://github.com/thegodloy-jpg/ai-skills-collection",
+        "path": null,
+        "ref": null
+      },
+      "dependencies": [],
+      "explicit_invocation_only": false,
+      "original_files_sha256": {
+        "agents/openai.yaml": "37fe1072e745927d74ad3297bf59946abd55f80c8045d9aaebcf580105fbf485",
+        "scripts/methods.py": "3fd4c49afbed12ee18022d3bb1e7a537dc21dc456ce78adcfc2eaaeec791882a",
+        "scripts/review.py": "b94b32c3cea16cc6dbd847f6b7d663d3849d9196b1edc89c3be7c7cb1c0c95b0",
+        "scripts/reviewers.mjs": "4c6c182aaf2004a24c97831a544e9768b1afe1859e5f51a1d6d8631f693c3c5f",
+        "scripts/runtime.mjs": "cf9240cd21ccf6832a0fd43ee4c2ffd10bfb576ecdb62c5d4463950d0918da7d",
+        "scripts/snapshot.py": "6b45a2ea285b784f7535f4fef76f18fc81c702d0916ba49c6f941431a2d5d1cb",
+        "SKILL.md": "83edb68fdaf6e8a960c5f0d623c193ed5f04a880f317621fd1c5180a146aff90",
+        "tests/test_review.py": "c4c64906e58f296a083473962b7e957a0b73bc57b941a4e80b12893c7e33b40a"
+      },
+      "changes": [
+        "Included the collection MIT license for the owner-supplied local snapshot.",
+        "Normalized text line endings to LF, retaining UTF-8 BOM where present.",
+        "Replaced the machine-specific Node.js path with an absolute OCRA_NODE override and a Program Files default."
+      ],
+      "files_sha256": {
+        "agents/openai.yaml": "9a210846d74aae506d012ff3c441ba5de69e9f5606eb2884c0ee167ada46b203",
+        "LICENSE.txt": "43aa5fa9a084e485ef0fb2c3eed89d28e61306c2cd14cb9a6eca24eac43dfa28",
+        "scripts/methods.py": "3fd4c49afbed12ee18022d3bb1e7a537dc21dc456ce78adcfc2eaaeec791882a",
+        "scripts/review.py": "86de1f0420ac03c4db80ab4917255a0a616eed9f628f00d16efc2e16e859a362",
+        "scripts/reviewers.mjs": "4c6c182aaf2004a24c97831a544e9768b1afe1859e5f51a1d6d8631f693c3c5f",
+        "scripts/runtime.mjs": "cf9240cd21ccf6832a0fd43ee4c2ffd10bfb576ecdb62c5d4463950d0918da7d",
+        "scripts/snapshot.py": "6b45a2ea285b784f7535f4fef76f18fc81c702d0916ba49c6f941431a2d5d1cb",
+        "SKILL.md": "83edb68fdaf6e8a960c5f0d623c193ed5f04a880f317621fd1c5180a146aff90",
+        "tests/test_review.py": "c4c64906e58f296a083473962b7e957a0b73bc57b941a4e80b12893c7e33b40a"
+      }
+    },
+    {
       "id": "openai-docs",
       "name": "openai-docs",
       "scope": "system",
       "distribution": "bundled",
-      "description": "检索官方 OpenAI 文档",
+      "description": "查询 Codex 和 ChatGPT Work 用法，辅助首次 API 接入和模型迁移",
       "path": "skills/openai-docs",
       "license": "Apache-2.0",
       "source": {
@@ -726,42 +955,42 @@
       "explicit_invocation_only": false,
       "original_files_sha256": {
         "LICENSE.txt": "44e03f7e263eb3ad256440c1eeab5e49168baff5a78ecef9a5447261cf3a91bc",
-        "SKILL.md": "8ce8021101bcea594ff92ee6cfd8ca7641a49ee66d7bc6070555f1a33fc239d9",
-        "agents/openai.yaml": "0dd6c5ffa81a09782fd24cfa9fe1ec5c9633c90500b166ae18a462e613e876be",
+        "SKILL.md": "70bf017bd4b8079dd92d23d2608cfe795f06d0d032cc82f016551d3798d59075",
+        "agents/openai.yaml": "a4e37375d0f096a27867dbb39a2ce917c96035b37692afe8206c3d3335077d97",
         "assets/openai-small.svg": "85ef0a2cde497872edec1525f1d538ccc42b33ff47acdbb88499a1631a4bdb21",
         "assets/openai.png": "156cc84d7332bfe95b310350bd470b690d22aa33d65340cc6c2e06022946194c",
         "references/codex-self-knowledge.md": "f945bf2a7cea6892d7a11ac38fb18b744fefd6d273654a8410c4c79e9f647fbe",
-        "references/latest-model.md": "c6908732acbf2c6732614d615856b5582964521a319da842cc9379f9822fbf34",
+        "references/latest-model.md": "9ed288fda76ac62c530a9441192807138565223e8e577fdbba2ecd95860c5e6f",
         "references/mcp-diagnostics.md": "e9df2b2f8faa28930db4a2937cdb3665b4548ac958e80a8601a5dd0da1e6fad0",
-        "references/model-migration.md": "e2dc95fa96cf68c1e16f5bae265ae660bede705940602ba86ab6219c514a976d",
+        "references/model-migration.md": "54223bd794ebdae9bdf2b0dec9637d4cc181799bcb825a877779f0251c684397",
         "references/model-selection.md": "ce020100a28004500c927abcd57cff154c5c360eb72d918ef7d72492e2484cce",
         "references/official-docs.md": "b2301d72b8092be5f5727d8d1cbc75740887d836f4f13b469f40c1db16b39fe3",
-        "references/prompting-guide.md": "7e7cd7ff89f6211d1f881b8d394e92f416febe6eae2fdfd230c5b5c346bf8a93",
-        "references/upgrade-guide.md": "fada5e0c951a50e21c8ee9f51891159b539b651bfbdb92385fada4cbac93dab5",
-        "references/upgrading-to-gpt-6-astra.md": "cf4ebc3c89a5e2062e553626dcd27fab13f4870d3046c631ed91a0bc301bb32d",
-        "scripts/fetch-codex-manual.mjs": "1b9a36d3e59ddff3317d1faa182e5cd4967db14ff993593a5f98d5682dbffbe4",
+        "references/prompting-guide.md": "69517cde6c3bac945100a9da946d65c9effdd145d7600dead41f8adc1c1a7e38",
+        "references/upgrade-guide.md": "7bc1f143dcedbfa127409b6aa4f99188e306ac680ecc85065d02e3630a326c0d",
+        "references/upgrading-to-gpt-6-astra.md": "789fcaf0999f56cebf801d0f6e6bdfe347dcfb5eff3d9a40ff815c15336f8699",
+        "scripts/fetch-codex-manual.mjs": "6172bd2caa95593b735c3e60c0bd5d7ae49ca0a345440f2d2a36e0dfc556801a",
         "scripts/resolve-latest-model-info": "8f5006efa15c034ede29821b627d7b86c43f7dfaab422d335f45b9be8d04e2d5",
-        "scripts/resolve-latest-model-info.cjs": "91eb045abbf96ffb361e6ec2d3606540570fb32383edb22061f5549381ce0ee5"
+        "scripts/resolve-latest-model-info.cjs": "2eee6052aa77c9e98d7ea8a59caca73c3158eded7ee707308ec563211c30692f"
       },
       "changes": [],
       "files_sha256": {
-        "agents/openai.yaml": "0dd6c5ffa81a09782fd24cfa9fe1ec5c9633c90500b166ae18a462e613e876be",
+        "agents/openai.yaml": "a4e37375d0f096a27867dbb39a2ce917c96035b37692afe8206c3d3335077d97",
         "assets/openai-small.svg": "85ef0a2cde497872edec1525f1d538ccc42b33ff47acdbb88499a1631a4bdb21",
         "assets/openai.png": "156cc84d7332bfe95b310350bd470b690d22aa33d65340cc6c2e06022946194c",
         "LICENSE.txt": "44e03f7e263eb3ad256440c1eeab5e49168baff5a78ecef9a5447261cf3a91bc",
         "references/codex-self-knowledge.md": "f945bf2a7cea6892d7a11ac38fb18b744fefd6d273654a8410c4c79e9f647fbe",
-        "references/latest-model.md": "c6908732acbf2c6732614d615856b5582964521a319da842cc9379f9822fbf34",
+        "references/latest-model.md": "9ed288fda76ac62c530a9441192807138565223e8e577fdbba2ecd95860c5e6f",
         "references/mcp-diagnostics.md": "e9df2b2f8faa28930db4a2937cdb3665b4548ac958e80a8601a5dd0da1e6fad0",
-        "references/model-migration.md": "e2dc95fa96cf68c1e16f5bae265ae660bede705940602ba86ab6219c514a976d",
+        "references/model-migration.md": "54223bd794ebdae9bdf2b0dec9637d4cc181799bcb825a877779f0251c684397",
         "references/model-selection.md": "ce020100a28004500c927abcd57cff154c5c360eb72d918ef7d72492e2484cce",
         "references/official-docs.md": "b2301d72b8092be5f5727d8d1cbc75740887d836f4f13b469f40c1db16b39fe3",
-        "references/prompting-guide.md": "7e7cd7ff89f6211d1f881b8d394e92f416febe6eae2fdfd230c5b5c346bf8a93",
-        "references/upgrade-guide.md": "fada5e0c951a50e21c8ee9f51891159b539b651bfbdb92385fada4cbac93dab5",
-        "references/upgrading-to-gpt-6-astra.md": "cf4ebc3c89a5e2062e553626dcd27fab13f4870d3046c631ed91a0bc301bb32d",
-        "scripts/fetch-codex-manual.mjs": "1b9a36d3e59ddff3317d1faa182e5cd4967db14ff993593a5f98d5682dbffbe4",
+        "references/prompting-guide.md": "69517cde6c3bac945100a9da946d65c9effdd145d7600dead41f8adc1c1a7e38",
+        "references/upgrade-guide.md": "7bc1f143dcedbfa127409b6aa4f99188e306ac680ecc85065d02e3630a326c0d",
+        "references/upgrading-to-gpt-6-astra.md": "789fcaf0999f56cebf801d0f6e6bdfe347dcfb5eff3d9a40ff815c15336f8699",
+        "scripts/fetch-codex-manual.mjs": "6172bd2caa95593b735c3e60c0bd5d7ae49ca0a345440f2d2a36e0dfc556801a",
         "scripts/resolve-latest-model-info": "8f5006efa15c034ede29821b627d7b86c43f7dfaab422d335f45b9be8d04e2d5",
-        "scripts/resolve-latest-model-info.cjs": "91eb045abbf96ffb361e6ec2d3606540570fb32383edb22061f5549381ce0ee5",
-        "SKILL.md": "8ce8021101bcea594ff92ee6cfd8ca7641a49ee66d7bc6070555f1a33fc239d9"
+        "scripts/resolve-latest-model-info.cjs": "2eee6052aa77c9e98d7ea8a59caca73c3158eded7ee707308ec563211c30692f",
+        "SKILL.md": "70bf017bd4b8079dd92d23d2608cfe795f06d0d032cc82f016551d3798d59075"
       }
     },
     {
@@ -803,7 +1032,7 @@
       "name": "perf-e2e-compare",
       "scope": "user",
       "distribution": "bundled",
-      "description": "分散性能数据归一化与 E2E 吞吐对比",
+      "description": "单组性能报表、分散数据归一化与同并发 E2E 吞吐对比",
       "path": "skills/perf-e2e-compare",
       "license": "MIT",
       "source": {
@@ -818,37 +1047,49 @@
       ],
       "explicit_invocation_only": false,
       "original_files_sha256": {
-        "agents/openai.yaml": "a2819400005fa168fddf958df184ab99e7f358843cef66bc8af9f174462c2119",
+        "SKILL.md": "414680b591ceef2b335a7a81b9d2dc86d739d0abf298afb70776e86d014c5e5f",
+        "agents/openai.yaml": "0265151fd153924d23c4e8b9d0a4dcf8396f4cdc30b22e19c683a526315057f8",
         "references/runtime-metadata.md": "1cb359c804214144c2a38608302a25e09a2a109a09c61b9ae5a06c7dc7aa83cf",
         "references/scattered-input-contract.md": "1258cf54a2c774a777e8a7cb79fd6d3589554bae3a34fb969ea0fc365e0add8f",
         "references/workbook-contract.md": "e4a57c8926c2242293159319df3be99c7f6346b170f8bd9d4012225a80391e8a",
-        "references/workbook-presentation.md": "8d88c54ae09c528ac01d81fbb38de00d9505a0d189b4c5d0b0e8fb0cb467b75f",
-        "scripts/build_scattered_perf_xlsx.ps1": "aa19c35b91f736d4d0617dfe8d36f4c94386390d9003660dc044cd09f70f9049",
-        "scripts/format_workbook_presentation.ps1": "780c37a1ed794fdd7c9aa0444bfbe25c480f3f21c06fea32aa86f0c0d3fbfe66",
-        "scripts/normalize_scattered_perf.py": "1153b05762fc497b391285e18fc44c12d139b04b5a2c8850acae0a70dfc1cdf4",
-        "scripts/update_e2e_compare.ps1": "a66ff6c187ff660bb895ad8c8dbe692816f6be6cf6bc5f640a7b48c2689e82ff",
-        "scripts/write_runtime_metadata.ps1": "fc956b7237303906951c4854200fb278a83c5b8b03d58d129ac03a76a2799140",
-        "SKILL.md": "66aacecdfb0391d2e94c8d60cec8560f97d482277565112332c8269551e6e9a0",
-        "tests/test_format_workbook_presentation.py": "15551057fc0d2806d0cc99813ced1441fa5a8ccc1ef8bc83a04479fc4a5efa38"
+        "references/workbook-presentation.md": "4fda3fe6fda58d62cecb09203b5596196172284a1c722e0e828aadf4acf06df1",
+        "scripts/build_scattered_perf_xlsx.ps1": "da0458b8ab3982dc33c2638faed06cd5b1bc3bc70cbd2bf1baa41508f1a6498d",
+        "scripts/build_single_perf_report.py": "898820d58233b2e79fe5c4a7f6505727ba68df579a1b99c441c8cbcabb8f2841",
+        "scripts/build_single_perf_xlsx.py": "798030ebfcca428527b3f70f07caa4e6d4a99d4dabd9c9619c4463b20702907a",
+        "scripts/format_workbook_presentation.ps1": "e935088e5305e14c4b356afd9a0dbdba586064b5426e73d994869f1e89c00bc2",
+        "scripts/invoke_excel_core.ps1": "1e3562351538782d9494c342e0c832f991e2865a324ef306e7eec9f76f22dc39",
+        "scripts/normalize_scattered_perf.py": "095ff8f092232d56df43f6459b25e14c7c951c524ec617e8da63ba45f1a10f3f",
+        "scripts/perf_feature_names.py": "bf26927c6d7af9eee83b916bf8c2da417f38f404fa5d32bc4004ce4fd9b9c39f",
+        "scripts/update_e2e_compare.ps1": "d0b7509b2c82256a5931ebb81bac8d739b6e11b0e57a580d638a45efc68c9a2f",
+        "scripts/write_runtime_metadata.ps1": "6e9800924dd3d579222e809c55168a6613e3f835d8565951b48c7b7a4b0eb83f",
+        "tests/test_format_workbook_presentation.py": "2d7d0450d3c2ef35b736325d769836abf4b21217e46ff17fa416a51aa88bac58",
+        "tests/test_perf_feature_names.py": "9b6ba9ca5f3d028c738b7a56403db16113aea8839c7340c7ab51885375ac959f",
+        "tests/test_single_report.py": "8e650e7a5d4d52c716ede82cec4d2f8b9cccdc3272cde788d8375bf4f34a553b"
       },
       "changes": [
         "Normalized text line endings to LF; retained any UTF-8 BOM required by PowerShell 5.1.",
         "Included the collection MIT license for the owner-supplied local snapshot."
       ],
       "files_sha256": {
-        "agents/openai.yaml": "a2819400005fa168fddf958df184ab99e7f358843cef66bc8af9f174462c2119",
+        "agents/openai.yaml": "0265151fd153924d23c4e8b9d0a4dcf8396f4cdc30b22e19c683a526315057f8",
         "LICENSE.txt": "43aa5fa9a084e485ef0fb2c3eed89d28e61306c2cd14cb9a6eca24eac43dfa28",
         "references/runtime-metadata.md": "1cb359c804214144c2a38608302a25e09a2a109a09c61b9ae5a06c7dc7aa83cf",
         "references/scattered-input-contract.md": "1258cf54a2c774a777e8a7cb79fd6d3589554bae3a34fb969ea0fc365e0add8f",
         "references/workbook-contract.md": "e4a57c8926c2242293159319df3be99c7f6346b170f8bd9d4012225a80391e8a",
-        "references/workbook-presentation.md": "8d88c54ae09c528ac01d81fbb38de00d9505a0d189b4c5d0b0e8fb0cb467b75f",
-        "scripts/build_scattered_perf_xlsx.ps1": "aa19c35b91f736d4d0617dfe8d36f4c94386390d9003660dc044cd09f70f9049",
-        "scripts/format_workbook_presentation.ps1": "780c37a1ed794fdd7c9aa0444bfbe25c480f3f21c06fea32aa86f0c0d3fbfe66",
-        "scripts/normalize_scattered_perf.py": "1153b05762fc497b391285e18fc44c12d139b04b5a2c8850acae0a70dfc1cdf4",
-        "scripts/update_e2e_compare.ps1": "a66ff6c187ff660bb895ad8c8dbe692816f6be6cf6bc5f640a7b48c2689e82ff",
-        "scripts/write_runtime_metadata.ps1": "fc956b7237303906951c4854200fb278a83c5b8b03d58d129ac03a76a2799140",
-        "SKILL.md": "66aacecdfb0391d2e94c8d60cec8560f97d482277565112332c8269551e6e9a0",
-        "tests/test_format_workbook_presentation.py": "6b89b2bccdd8fefbee5edeb7e96d748899352b8b0eb41a8cb69c155d8cc1aa64"
+        "references/workbook-presentation.md": "4fda3fe6fda58d62cecb09203b5596196172284a1c722e0e828aadf4acf06df1",
+        "scripts/build_scattered_perf_xlsx.ps1": "da0458b8ab3982dc33c2638faed06cd5b1bc3bc70cbd2bf1baa41508f1a6498d",
+        "scripts/build_single_perf_report.py": "898820d58233b2e79fe5c4a7f6505727ba68df579a1b99c441c8cbcabb8f2841",
+        "scripts/build_single_perf_xlsx.py": "798030ebfcca428527b3f70f07caa4e6d4a99d4dabd9c9619c4463b20702907a",
+        "scripts/format_workbook_presentation.ps1": "e935088e5305e14c4b356afd9a0dbdba586064b5426e73d994869f1e89c00bc2",
+        "scripts/invoke_excel_core.ps1": "1e3562351538782d9494c342e0c832f991e2865a324ef306e7eec9f76f22dc39",
+        "scripts/normalize_scattered_perf.py": "095ff8f092232d56df43f6459b25e14c7c951c524ec617e8da63ba45f1a10f3f",
+        "scripts/perf_feature_names.py": "bf26927c6d7af9eee83b916bf8c2da417f38f404fa5d32bc4004ce4fd9b9c39f",
+        "scripts/update_e2e_compare.ps1": "d0b7509b2c82256a5931ebb81bac8d739b6e11b0e57a580d638a45efc68c9a2f",
+        "scripts/write_runtime_metadata.ps1": "6e9800924dd3d579222e809c55168a6613e3f835d8565951b48c7b7a4b0eb83f",
+        "SKILL.md": "414680b591ceef2b335a7a81b9d2dc86d739d0abf298afb70776e86d014c5e5f",
+        "tests/test_format_workbook_presentation.py": "8922c1ed0cdf8c675b5cb783020f5798ebdfc72087ee4ab27b6ff3f204eea822",
+        "tests/test_perf_feature_names.py": "9b6ba9ca5f3d028c738b7a56403db16113aea8839c7340c7ab51885375ac959f",
+        "tests/test_single_report.py": "8e650e7a5d4d52c716ede82cec4d2f8b9cccdc3272cde788d8375bf4f34a553b"
       }
     },
     {
@@ -868,16 +1109,18 @@
       "dependencies": [],
       "explicit_invocation_only": false,
       "original_files_sha256": {
-        "SKILL.md": "25eb630562f624e34e1fae1da1e8588f0daba336383d1cca9073ed834a355f1e",
-        "agents/openai.yaml": "083273bf5b3437e286390e72891c4c9e4d66d4523594e04c6e94d5376886e8c1",
+        "SKILL.md": "6a84c412b83679faac560047afcf3d3838fc475aaa6c94001b4f731628108a33",
+        "agents/openai.yaml": "37f7de2f5719b66b80895353c02950f947701a77718df5df54aa393b30ceb93d",
         "references/summary-result-schema.json": "38056cdb56d5a64766d972b9d6a0a55bbad376f9eeac28c37f2b0dcc4862c42f"
       },
-      "changes": [],
+      "changes": [
+        "Applied Chinese descriptions from the local installation in agents/openai.yaml, SKILL.md."
+      ],
       "files_sha256": {
-        "agents/openai.yaml": "083273bf5b3437e286390e72891c4c9e4d66d4523594e04c6e94d5376886e8c1",
+        "agents/openai.yaml": "42d447bccfad9897a5862a863117b95379c92f1ea405d1ea08cc8688ad1c78fe",
         "LICENSE.txt": "43aa5fa9a084e485ef0fb2c3eed89d28e61306c2cd14cb9a6eca24eac43dfa28",
         "references/summary-result-schema.json": "38056cdb56d5a64766d972b9d6a0a55bbad376f9eeac28c37f2b0dcc4862c42f",
-        "SKILL.md": "25eb630562f624e34e1fae1da1e8588f0daba336383d1cca9073ed834a355f1e"
+        "SKILL.md": "6a84c412b83679faac560047afcf3d3838fc475aaa6c94001b4f731628108a33"
       }
     },
     {
@@ -907,9 +1150,11 @@
         "references/workflows.md": "621d2b8542a91d1d5cd65a5a7774ea250683e4c217e00e9c90d301eb6367d86e",
         "scripts/playwright_cli.sh": "3fce0ea2b9875179f701d9f4c03425545c441b2769cd6c6df964cc7d1d1dbfa8"
       },
-      "changes": [],
+      "changes": [
+        "Applied Chinese descriptions from the local installation in agents/openai.yaml, SKILL.md."
+      ],
       "files_sha256": {
-        "agents/openai.yaml": "dfc22e6c764f025e5e520fe2e1781e119f6262f406feddafe84ff8aaf9a4ff21",
+        "agents/openai.yaml": "a6bd0693be97a910894c3dc94db7d1a16f0cf87cbca9cd071d0004ea88dd4aed",
         "assets/playwright-small.svg": "5ecfaf38d817a6abbc453114191cc9afb3f0799a557dae1c2c1a1445c8a7b386",
         "assets/playwright.png": "521669f088c838196c6c852ccc9abdd7234d8f37fc9a8a7a9af7db2d50193381",
         "LICENSE.txt": "9a7110fc2d2f964038e5dc49128f908f29f47a574c961cba16085914e879cbda",
@@ -917,7 +1162,7 @@
         "references/cli.md": "da94ffe5a7c368e233eac1cdfa2d5207cb85a2a0571607af0e43402c6e12cd45",
         "references/workflows.md": "621d2b8542a91d1d5cd65a5a7774ea250683e4c217e00e9c90d301eb6367d86e",
         "scripts/playwright_cli.sh": "3fce0ea2b9875179f701d9f4c03425545c441b2769cd6c6df964cc7d1d1dbfa8",
-        "SKILL.md": "c52cc95125b720cdc3c9829b0294c2752d4ae9b85a5282aa153da8bba929af87"
+        "SKILL.md": "26851ba9231950809e647b469ea1b16ca424c92196e6cbf51bec852395902a41"
       }
     },
     {
@@ -972,15 +1217,17 @@
         "triage-labels.md": "ae512af838c78b8750471c42cd2b20fa32319553e61d84c9a23d171b40ce14aa",
         "agents/openai.yaml": "9527de0110541c45712319025155aeab8dc7d77c6ed6e5e83271bab1851ab939"
       },
-      "changes": [],
+      "changes": [
+        "Applied Chinese descriptions from the local installation in agents/openai.yaml, SKILL.md."
+      ],
       "files_sha256": {
-        "agents/openai.yaml": "9527de0110541c45712319025155aeab8dc7d77c6ed6e5e83271bab1851ab939",
+        "agents/openai.yaml": "ad6d80837da9a386a54f7b7a1b0639d18f0e486a95efc879468729caa51e165e",
         "domain.md": "593a7042218689f1d24df89df14eaf0a20e19e0d0a7d479a01947ac78f0784b9",
         "issue-tracker-github.md": "f0653fe106dd8ee7b33be27bd7fe3104b40555896cb45f61997aed20467020c3",
         "issue-tracker-gitlab.md": "591a9e7057382aaccdfbed3f7ea3f2ad07e0cd29f012d18b82ee4e485fd81e24",
         "issue-tracker-local.md": "7dcda20a2eb4bdc89b95d1143423c0691309921cadae3132e6424f371030506e",
         "LICENSE.txt": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5",
-        "SKILL.md": "f148858ffb7f63c03c06fca06e6fdb1d91a35c6b293244b8fdfacd5f4cc028c4",
+        "SKILL.md": "ff72511b725abcafa7dc2519bd826773b98b0e2236c53bc2501913099c49b334",
         "triage-labels.md": "ae512af838c78b8750471c42cd2b20fa32319553e61d84c9a23d171b40ce14aa"
       }
     },
@@ -1001,15 +1248,15 @@
       "dependencies": [],
       "explicit_invocation_only": false,
       "original_files_sha256": {
-        "license.txt": "3ddf9be5c28fe27dad143a5dc76eea25222ad1dd68934a047064e56ed2fa40c5",
         "SKILL.md": "cccd291077ec57c6f50ca6529f0f3fb93212da09473effb2fcec808e81b21288",
         "agents/openai.yaml": "b750627cdd588fdbb5b46e854d3384d1a504fad3b8ed73ca5d7ead3804df78b6",
         "assets/skill-creator-small.svg": "edb19a0c59f9a1b5253b9af6d2f9f03cac27b2fe6a0275ebccbbdbff07891a1a",
         "assets/skill-creator.png": "a4024b0306ddb05847e1012879d37aaf1e658205199da596f5145ed7a88d9162",
+        "license.txt": "3ddf9be5c28fe27dad143a5dc76eea25222ad1dd68934a047064e56ed2fa40c5",
         "references/openai_yaml.md": "7039d465b05342cbacf861f08d20192ab1eeee112bc5d8ff0fb66234756887a9",
-        "scripts/generate_openai_yaml.py": "30c73f1ea7d47dbab2b231bb92c5bf9026f1ad14ba8e3b3a4a544092c4d24ebe",
+        "scripts/generate_openai_yaml.py": "f013d0878b00c98bed4fa4e3a77923e25a351e2bf8bb610553cc439c3e68a12a",
         "scripts/init_skill.py": "74dfa9361a93bee6932d6cbb332ed19ac26a27ba3800e69fb07ba7512c1025f9",
-        "scripts/quick_validate.py": "6068513d924ed3559e186dfcdead7439129828dcf402167fd925c06dffbf2806"
+        "scripts/quick_validate.py": "d5f7765b4453b98cee2f32e40f1019a55c5208547d73408ed97adb6c034cc608"
       },
       "changes": [],
       "files_sha256": {
@@ -1018,9 +1265,9 @@
         "assets/skill-creator.png": "a4024b0306ddb05847e1012879d37aaf1e658205199da596f5145ed7a88d9162",
         "license.txt": "3ddf9be5c28fe27dad143a5dc76eea25222ad1dd68934a047064e56ed2fa40c5",
         "references/openai_yaml.md": "7039d465b05342cbacf861f08d20192ab1eeee112bc5d8ff0fb66234756887a9",
-        "scripts/generate_openai_yaml.py": "30c73f1ea7d47dbab2b231bb92c5bf9026f1ad14ba8e3b3a4a544092c4d24ebe",
+        "scripts/generate_openai_yaml.py": "f013d0878b00c98bed4fa4e3a77923e25a351e2bf8bb610553cc439c3e68a12a",
         "scripts/init_skill.py": "74dfa9361a93bee6932d6cbb332ed19ac26a27ba3800e69fb07ba7512c1025f9",
-        "scripts/quick_validate.py": "6068513d924ed3559e186dfcdead7439129828dcf402167fd925c06dffbf2806",
+        "scripts/quick_validate.py": "d5f7765b4453b98cee2f32e40f1019a55c5208547d73408ed97adb6c034cc608",
         "SKILL.md": "cccd291077ec57c6f50ca6529f0f3fb93212da09473effb2fcec808e81b21288"
       }
     },
@@ -1086,12 +1333,14 @@
         "tests.md": "859f9e592c188fda4fc7277dd180e4ce9c7a2e13f6efe1f6f29eccc9d28c106a",
         "agents/openai.yaml": "ea6f01cf1b8c06a4b0f5b649d74b1b8ce8685e72af1b38d70d877693e092af0b"
       },
-      "changes": [],
+      "changes": [
+        "Applied Chinese descriptions from the local installation in agents/openai.yaml, SKILL.md."
+      ],
       "files_sha256": {
-        "agents/openai.yaml": "ea6f01cf1b8c06a4b0f5b649d74b1b8ce8685e72af1b38d70d877693e092af0b",
+        "agents/openai.yaml": "3fb56c7c2334955b46cd141e8d4799efb1a382b483310914ee334423d3346149",
         "LICENSE.txt": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5",
         "mocking.md": "3ceb807fdf4a47d6a93d4d9a891e5ba6d362a6247bd08adc451feebfc17361ef",
-        "SKILL.md": "5505d25bbaa8fc14a79e4d20163936958992a2995b7f1dd1d6197edc9ed722e0",
+        "SKILL.md": "76c0c547272353e4600f94d9980c91540940a06462aba5e685b3aa0278421b41",
         "tests.md": "859f9e592c188fda4fc7277dd180e4ce9c7a2e13f6efe1f6f29eccc9d28c106a"
       }
     },
@@ -1100,7 +1349,7 @@
       "name": "technical-doc-workflow",
       "scope": "user",
       "distribution": "bundled",
-      "description": "多轮完善 Markdown 的内容和结构，按需转为 Word 并检查排版",
+      "description": "完善 Markdown 技术文档与问题分析报告，按需转 Word 并检查排版",
       "path": "skills/technical-doc-workflow",
       "license": "MIT",
       "source": {
@@ -1112,13 +1361,14 @@
       "dependencies": [],
       "explicit_invocation_only": false,
       "original_files_sha256": {
+        "SKILL.md": "cb4b61cd25c4d11c013d6885d6ba5d014f352cb590aca19a66a045c120603c07",
         "agents/openai.yaml": "99a5538ce9cbbc650cb28020ab333b4926baeeb95797581d64c2f2bcbec56fc5",
         "references/markdown-rules.md": "cc9ac642125608b96b6a9fa52c5b279f0d499a48a5407116b84d57db49fe3cc0",
+        "references/problem-report.md": "76c628cda28b5e275887692c03d9106e9358ee5d4947c5ed12c9109a792514db",
         "references/wings-profile.md": "2f96ab62ffa554424f2452476e9c5d73d02eabe0d95c9ea6b306b2f49e90048e",
         "references/word-rules.md": "2b65f32a0ce0453f11afc1a4a749b7c2fff314695d536c031b286006fe78fe4f",
         "scripts/build_word.py": "2020ced485e7b95f782a525cc12fd85f18d707606384c38064a3968f354b90b5",
-        "scripts/check_markdown.py": "5b383b3d4d283dc4f59cb1a9eb2ee3d04119571d7381b4dc5be160ebb08f6c3d",
-        "SKILL.md": "68b69ef3dd0d1ee5f97745efa892f9259401a3bd90935cceb1bbbfdf22080f0d"
+        "scripts/check_markdown.py": "5b383b3d4d283dc4f59cb1a9eb2ee3d04119571d7381b4dc5be160ebb08f6c3d"
       },
       "changes": [
         "Added the collection MIT license as LICENSE.txt for standalone installations."
@@ -1127,11 +1377,12 @@
         "agents/openai.yaml": "99a5538ce9cbbc650cb28020ab333b4926baeeb95797581d64c2f2bcbec56fc5",
         "LICENSE.txt": "43aa5fa9a084e485ef0fb2c3eed89d28e61306c2cd14cb9a6eca24eac43dfa28",
         "references/markdown-rules.md": "cc9ac642125608b96b6a9fa52c5b279f0d499a48a5407116b84d57db49fe3cc0",
+        "references/problem-report.md": "76c628cda28b5e275887692c03d9106e9358ee5d4947c5ed12c9109a792514db",
         "references/wings-profile.md": "2f96ab62ffa554424f2452476e9c5d73d02eabe0d95c9ea6b306b2f49e90048e",
         "references/word-rules.md": "2b65f32a0ce0453f11afc1a4a749b7c2fff314695d536c031b286006fe78fe4f",
         "scripts/build_word.py": "2020ced485e7b95f782a525cc12fd85f18d707606384c38064a3968f354b90b5",
         "scripts/check_markdown.py": "5b383b3d4d283dc4f59cb1a9eb2ee3d04119571d7381b4dc5be160ebb08f6c3d",
-        "SKILL.md": "68b69ef3dd0d1ee5f97745efa892f9259401a3bd90935cceb1bbbfdf22080f0d"
+        "SKILL.md": "cb4b61cd25c4d11c013d6885d6ba5d014f352cb590aca19a66a045c120603c07"
       }
     },
     {
@@ -1159,13 +1410,15 @@
         "SKILL.md": "917b0baf74be583e74f110857ed45df2766617f75c00baf61fd136d7af515edf",
         "agents/openai.yaml": "2e683717720cf456d165d0bb1a68bb600d0b6a8ccb61841c172e50d26f95351c"
       },
-      "changes": [],
+      "changes": [
+        "Applied Chinese descriptions from the local installation in agents/openai.yaml, SKILL.md."
+      ],
       "files_sha256": {
         "AGENT-BRIEF.md": "7f5f87fed3033df1b06e083c480f3e847b1fbb0647746b8a4c6a50f9f26ef44f",
-        "agents/openai.yaml": "2e683717720cf456d165d0bb1a68bb600d0b6a8ccb61841c172e50d26f95351c",
+        "agents/openai.yaml": "2ad6fe0de472d43e30af3e77fddd06d6ae1aa90c7683061e78ae93c0bbd27249",
         "LICENSE.txt": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5",
         "OUT-OF-SCOPE.md": "1fbf9b432130c6380aa65813b55553cfda150309b27c595e183f8e335b8a190d",
-        "SKILL.md": "917b0baf74be583e74f110857ed45df2766617f75c00baf61fd136d7af515edf"
+        "SKILL.md": "6aff0fa84ca3b8d9b5100bafc2c673b2c590140b334870af7b45d9333bf8a0a6"
       }
     },
     {
@@ -1180,7 +1433,7 @@
         "kind": "official-plugin",
         "url": "https://github.com/openai/plugins/tree/main/plugins/google-drive",
         "plugin": "google-drive",
-        "version": "0.1.20"
+        "version": "0.1.32"
       },
       "dependencies": [],
       "reason": "Use the official plugin for its connector/runtime and redistribution terms."
@@ -1197,7 +1450,7 @@
         "kind": "official-plugin",
         "url": "https://github.com/openai/plugins/tree/main/plugins/google-drive",
         "plugin": "google-drive",
-        "version": "0.1.20"
+        "version": "0.1.32"
       },
       "dependencies": [],
       "reason": "Use the official plugin for its connector/runtime and redistribution terms."
@@ -1214,7 +1467,7 @@
         "kind": "official-plugin",
         "url": "https://github.com/openai/plugins/tree/main/plugins/google-drive",
         "plugin": "google-drive",
-        "version": "0.1.20"
+        "version": "0.1.32"
       },
       "dependencies": [],
       "reason": "Use the official plugin for its connector/runtime and redistribution terms."
@@ -1231,7 +1484,7 @@
         "kind": "official-plugin",
         "url": "https://github.com/openai/plugins/tree/main/plugins/google-drive",
         "plugin": "google-drive",
-        "version": "0.1.20"
+        "version": "0.1.32"
       },
       "dependencies": [],
       "reason": "Use the official plugin for its connector/runtime and redistribution terms."
@@ -1248,7 +1501,7 @@
         "kind": "official-plugin",
         "url": "https://github.com/openai/plugins/tree/main/plugins/google-drive",
         "plugin": "google-drive",
-        "version": "0.1.20"
+        "version": "0.1.32"
       },
       "dependencies": [],
       "reason": "Use the official plugin for its connector/runtime and redistribution terms."
@@ -1265,7 +1518,7 @@
         "kind": "official-plugin",
         "url": null,
         "plugin": "pages",
-        "version": "0.1.21"
+        "version": "0.1.50"
       },
       "dependencies": [],
       "reason": "Use the official plugin for its connector/runtime and redistribution terms."
@@ -1282,7 +1535,7 @@
         "kind": "official-plugin",
         "url": null,
         "plugin": "pages",
-        "version": "0.1.21"
+        "version": "0.1.50"
       },
       "dependencies": [],
       "reason": "Use the official plugin for its connector/runtime and redistribution terms."
@@ -1299,7 +1552,7 @@
         "kind": "official-plugin",
         "url": null,
         "plugin": "pages",
-        "version": "0.1.21"
+        "version": "0.1.50"
       },
       "dependencies": [],
       "reason": "Use the official plugin for its connector/runtime and redistribution terms."
@@ -1316,7 +1569,7 @@
         "kind": "official-plugin",
         "url": null,
         "plugin": "pages",
-        "version": "0.1.21"
+        "version": "0.1.50"
       },
       "dependencies": [],
       "reason": "Use the official plugin for its connector/runtime and redistribution terms."
@@ -1333,7 +1586,7 @@
         "kind": "official-plugin",
         "url": null,
         "plugin": "work-pets",
-        "version": "0.1.6"
+        "version": "0.1.10"
       },
       "dependencies": [],
       "reason": "Use the official plugin for its connector/runtime and redistribution terms."
@@ -1350,7 +1603,7 @@
         "kind": "official-plugin",
         "url": null,
         "plugin": "work-pets",
-        "version": "0.1.6"
+        "version": "0.1.10"
       },
       "dependencies": [],
       "reason": "Use the official plugin for its connector/runtime and redistribution terms."
@@ -1367,7 +1620,7 @@
         "kind": "official-plugin",
         "url": null,
         "plugin": "work-pets",
-        "version": "0.1.6"
+        "version": "0.1.10"
       },
       "dependencies": [],
       "reason": "Use the official plugin for its connector/runtime and redistribution terms."
@@ -1469,7 +1722,7 @@
         "kind": "official-plugin",
         "url": "https://openai.com/policies/chatgpt-sites-terms/",
         "plugin": "sites",
-        "version": "1.0.1"
+        "version": "1.1.7"
       },
       "dependencies": [],
       "reason": "Use the official plugin for its connector/runtime and redistribution terms."
@@ -1503,7 +1756,7 @@
         "kind": "official-plugin",
         "url": null,
         "plugin": "plugin-management",
-        "version": "0.1.0"
+        "version": "0.1.2-proactive.1"
       },
       "dependencies": [],
       "reason": "Use the official plugin for its connector/runtime and redistribution terms."
@@ -1540,6 +1793,461 @@
       "dependencies": [],
       "local_license_sha256": "79f6d8f5b427252fa3b1c11ecdbdb6bf610b944f7530b4de78f770f38741cfaa",
       "reason": "The installed snapshot license prohibits redistribution. Its equivalence to the public upstream version has not been established; install an appropriately licensed upstream version directly. No local pptx source is bundled."
+    },
+    {
+      "id": "create-statusline",
+      "name": "create-statusline",
+      "scope": "system",
+      "distribution": "official-install",
+      "description": "为 Codex CLI 配置终端状态栏",
+      "path": null,
+      "license": "Unverified",
+      "source": {
+        "kind": "product-bundled",
+        "url": "https://github.com/openai/skills"
+      },
+      "dependencies": [],
+      "reason": "No redistribution license found for the installed snapshot; retained as an inventory entry."
+    },
+    {
+      "id": "match-settings-to-the-task",
+      "name": "match-settings-to-the-task",
+      "scope": "system",
+      "distribution": "official-install",
+      "description": "按任务要求调整 Codex 设置",
+      "path": null,
+      "license": "Unverified",
+      "source": {
+        "kind": "product-bundled",
+        "url": "https://github.com/openai/skills"
+      },
+      "dependencies": [],
+      "reason": "No redistribution license found for the installed snapshot; retained as an inventory entry."
+    },
+    {
+      "id": "audiogen:generate-audio",
+      "name": "generate-audio",
+      "scope": "plugin",
+      "distribution": "official-install",
+      "description": "生成音效、配乐、环境声和语音",
+      "path": null,
+      "license": "Proprietary",
+      "source": {
+        "kind": "official-plugin",
+        "url": null,
+        "plugin": "audiogen",
+        "version": "1.0.25"
+      },
+      "dependencies": [],
+      "reason": "Use the official plugin for its connector/runtime and redistribution terms."
+    },
+    {
+      "id": "openai-templates:artifact-template-analytics-dashboard",
+      "name": "artifact-template-analytics-dashboard",
+      "scope": "plugin",
+      "distribution": "official-install",
+      "description": "分析仪表板模板",
+      "path": null,
+      "license": "Proprietary",
+      "source": {
+        "kind": "official-plugin",
+        "url": null,
+        "plugin": "openai-templates",
+        "version": "0.1.1"
+      },
+      "dependencies": [],
+      "reason": "Use the official plugin for its connector/runtime and redistribution terms."
+    },
+    {
+      "id": "openai-templates:artifact-template-business-review",
+      "name": "artifact-template-business-review",
+      "scope": "plugin",
+      "distribution": "official-install",
+      "description": "业务复盘模板",
+      "path": null,
+      "license": "Proprietary",
+      "source": {
+        "kind": "official-plugin",
+        "url": null,
+        "plugin": "openai-templates",
+        "version": "0.1.1"
+      },
+      "dependencies": [],
+      "reason": "Use the official plugin for its connector/runtime and redistribution terms."
+    },
+    {
+      "id": "openai-templates:artifact-template-design-report",
+      "name": "artifact-template-design-report",
+      "scope": "plugin",
+      "distribution": "official-install",
+      "description": "设计报告模板",
+      "path": null,
+      "license": "Proprietary",
+      "source": {
+        "kind": "official-plugin",
+        "url": null,
+        "plugin": "openai-templates",
+        "version": "0.1.1"
+      },
+      "dependencies": [],
+      "reason": "Use the official plugin for its connector/runtime and redistribution terms."
+    },
+    {
+      "id": "openai-templates:artifact-template-experiment-analysis",
+      "name": "artifact-template-experiment-analysis",
+      "scope": "plugin",
+      "distribution": "official-install",
+      "description": "实验分析模板",
+      "path": null,
+      "license": "Proprietary",
+      "source": {
+        "kind": "official-plugin",
+        "url": null,
+        "plugin": "openai-templates",
+        "version": "0.1.1"
+      },
+      "dependencies": [],
+      "reason": "Use the official plugin for its connector/runtime and redistribution terms."
+    },
+    {
+      "id": "openai-templates:artifact-template-financial-budget",
+      "name": "artifact-template-financial-budget",
+      "scope": "plugin",
+      "distribution": "official-install",
+      "description": "财务预算模板",
+      "path": null,
+      "license": "Proprietary",
+      "source": {
+        "kind": "official-plugin",
+        "url": null,
+        "plugin": "openai-templates",
+        "version": "0.1.1"
+      },
+      "dependencies": [],
+      "reason": "Use the official plugin for its connector/runtime and redistribution terms."
+    },
+    {
+      "id": "openai-templates:artifact-template-investment-committee-memo",
+      "name": "artifact-template-investment-committee-memo",
+      "scope": "plugin",
+      "distribution": "official-install",
+      "description": "投资委员会备忘录模板",
+      "path": null,
+      "license": "Proprietary",
+      "source": {
+        "kind": "official-plugin",
+        "url": null,
+        "plugin": "openai-templates",
+        "version": "0.1.1"
+      },
+      "dependencies": [],
+      "reason": "Use the official plugin for its connector/runtime and redistribution terms."
+    },
+    {
+      "id": "openai-templates:artifact-template-legal-memorandum",
+      "name": "artifact-template-legal-memorandum",
+      "scope": "plugin",
+      "distribution": "official-install",
+      "description": "法律备忘录模板",
+      "path": null,
+      "license": "Proprietary",
+      "source": {
+        "kind": "official-plugin",
+        "url": null,
+        "plugin": "openai-templates",
+        "version": "0.1.1"
+      },
+      "dependencies": [],
+      "reason": "Use the official plugin for its connector/runtime and redistribution terms."
+    },
+    {
+      "id": "openai-templates:artifact-template-market-trends-report",
+      "name": "artifact-template-market-trends-report",
+      "scope": "plugin",
+      "distribution": "official-install",
+      "description": "市场趋势报告模板",
+      "path": null,
+      "license": "Proprietary",
+      "source": {
+        "kind": "official-plugin",
+        "url": null,
+        "plugin": "openai-templates",
+        "version": "0.1.1"
+      },
+      "dependencies": [],
+      "reason": "Use the official plugin for its connector/runtime and redistribution terms."
+    },
+    {
+      "id": "openai-templates:artifact-template-minimal-letterhead",
+      "name": "artifact-template-minimal-letterhead",
+      "scope": "plugin",
+      "distribution": "official-install",
+      "description": "简约信笺模板",
+      "path": null,
+      "license": "Proprietary",
+      "source": {
+        "kind": "official-plugin",
+        "url": null,
+        "plugin": "openai-templates",
+        "version": "0.1.1"
+      },
+      "dependencies": [],
+      "reason": "Use the official plugin for its connector/runtime and redistribution terms."
+    },
+    {
+      "id": "openai-templates:artifact-template-operating-calendar",
+      "name": "artifact-template-operating-calendar",
+      "scope": "plugin",
+      "distribution": "official-install",
+      "description": "运营日历模板",
+      "path": null,
+      "license": "Proprietary",
+      "source": {
+        "kind": "official-plugin",
+        "url": null,
+        "plugin": "openai-templates",
+        "version": "0.1.1"
+      },
+      "dependencies": [],
+      "reason": "Use the official plugin for its connector/runtime and redistribution terms."
+    },
+    {
+      "id": "openai-templates:artifact-template-operating-review",
+      "name": "artifact-template-operating-review",
+      "scope": "plugin",
+      "distribution": "official-install",
+      "description": "运营复盘模板",
+      "path": null,
+      "license": "Proprietary",
+      "source": {
+        "kind": "official-plugin",
+        "url": null,
+        "plugin": "openai-templates",
+        "version": "0.1.1"
+      },
+      "dependencies": [],
+      "reason": "Use the official plugin for its connector/runtime and redistribution terms."
+    },
+    {
+      "id": "openai-templates:artifact-template-project-kickoff",
+      "name": "artifact-template-project-kickoff",
+      "scope": "plugin",
+      "distribution": "official-install",
+      "description": "项目启动模板",
+      "path": null,
+      "license": "Proprietary",
+      "source": {
+        "kind": "official-plugin",
+        "url": null,
+        "plugin": "openai-templates",
+        "version": "0.1.1"
+      },
+      "dependencies": [],
+      "reason": "Use the official plugin for its connector/runtime and redistribution terms."
+    },
+    {
+      "id": "openai-templates:artifact-template-project-tracker",
+      "name": "artifact-template-project-tracker",
+      "scope": "plugin",
+      "distribution": "official-install",
+      "description": "项目跟踪模板",
+      "path": null,
+      "license": "Proprietary",
+      "source": {
+        "kind": "official-plugin",
+        "url": null,
+        "plugin": "openai-templates",
+        "version": "0.1.1"
+      },
+      "dependencies": [],
+      "reason": "Use the official plugin for its connector/runtime and redistribution terms."
+    },
+    {
+      "id": "openai-templates:artifact-template-sales-pipeline",
+      "name": "artifact-template-sales-pipeline",
+      "scope": "plugin",
+      "distribution": "official-install",
+      "description": "销售管道模板",
+      "path": null,
+      "license": "Proprietary",
+      "source": {
+        "kind": "official-plugin",
+        "url": null,
+        "plugin": "openai-templates",
+        "version": "0.1.1"
+      },
+      "dependencies": [],
+      "reason": "Use the official plugin for its connector/runtime and redistribution terms."
+    },
+    {
+      "id": "openai-templates:artifact-template-simple-dark-mode",
+      "name": "artifact-template-simple-dark-mode",
+      "scope": "plugin",
+      "distribution": "official-install",
+      "description": "简约深色演示模板",
+      "path": null,
+      "license": "Proprietary",
+      "source": {
+        "kind": "official-plugin",
+        "url": null,
+        "plugin": "openai-templates",
+        "version": "0.1.1"
+      },
+      "dependencies": [],
+      "reason": "Use the official plugin for its connector/runtime and redistribution terms."
+    },
+    {
+      "id": "openai-templates:artifact-template-simple-light-mode",
+      "name": "artifact-template-simple-light-mode",
+      "scope": "plugin",
+      "distribution": "official-install",
+      "description": "简约浅色演示模板",
+      "path": null,
+      "license": "Proprietary",
+      "source": {
+        "kind": "official-plugin",
+        "url": null,
+        "plugin": "openai-templates",
+        "version": "0.1.1"
+      },
+      "dependencies": [],
+      "reason": "Use the official plugin for its connector/runtime and redistribution terms."
+    },
+    {
+      "id": "openai-templates:artifact-template-strategy-memorandum",
+      "name": "artifact-template-strategy-memorandum",
+      "scope": "plugin",
+      "distribution": "official-install",
+      "description": "战略备忘录模板",
+      "path": null,
+      "license": "Proprietary",
+      "source": {
+        "kind": "official-plugin",
+        "url": null,
+        "plugin": "openai-templates",
+        "version": "0.1.1"
+      },
+      "dependencies": [],
+      "reason": "Use the official plugin for its connector/runtime and redistribution terms."
+    },
+    {
+      "id": "openai-templates:artifact-template-system-design",
+      "name": "artifact-template-system-design",
+      "scope": "plugin",
+      "distribution": "official-install",
+      "description": "系统设计模板",
+      "path": null,
+      "license": "Proprietary",
+      "source": {
+        "kind": "official-plugin",
+        "url": null,
+        "plugin": "openai-templates",
+        "version": "0.1.1"
+      },
+      "dependencies": [],
+      "reason": "Use the official plugin for its connector/runtime and redistribution terms."
+    },
+    {
+      "id": "openai-templates:artifact-template-team-alignment",
+      "name": "artifact-template-team-alignment",
+      "scope": "plugin",
+      "distribution": "official-install",
+      "description": "团队对齐模板",
+      "path": null,
+      "license": "Proprietary",
+      "source": {
+        "kind": "official-plugin",
+        "url": null,
+        "plugin": "openai-templates",
+        "version": "0.1.1"
+      },
+      "dependencies": [],
+      "reason": "Use the official plugin for its connector/runtime and redistribution terms."
+    },
+    {
+      "id": "openai-templates:artifact-template-three-statement-forecast",
+      "name": "artifact-template-three-statement-forecast",
+      "scope": "plugin",
+      "distribution": "official-install",
+      "description": "三表财务预测模板",
+      "path": null,
+      "license": "Proprietary",
+      "source": {
+        "kind": "official-plugin",
+        "url": null,
+        "plugin": "openai-templates",
+        "version": "0.1.1"
+      },
+      "dependencies": [],
+      "reason": "Use the official plugin for its connector/runtime and redistribution terms."
+    },
+    {
+      "id": "pages:page-comments",
+      "name": "page-comments",
+      "scope": "plugin",
+      "distribution": "official-install",
+      "description": "在页面评论线程中处理请求与回复",
+      "path": null,
+      "license": "Proprietary",
+      "source": {
+        "kind": "official-plugin",
+        "url": null,
+        "plugin": "pages",
+        "version": "0.1.50"
+      },
+      "dependencies": [],
+      "reason": "Use the official plugin for its connector/runtime and redistribution terms."
+    },
+    {
+      "id": "sites:sites-remix",
+      "name": "sites-remix",
+      "scope": "plugin",
+      "distribution": "official-install",
+      "description": "基于已有网站创建可独立编辑的新站点",
+      "path": null,
+      "license": "Proprietary",
+      "source": {
+        "kind": "official-plugin",
+        "url": "https://openai.com/policies/chatgpt-sites-terms/",
+        "plugin": "sites",
+        "version": "1.1.7"
+      },
+      "dependencies": [],
+      "reason": "Use the official plugin for its connector/runtime and redistribution terms."
+    },
+    {
+      "id": "video-tool:video-understanding",
+      "name": "video-understanding",
+      "scope": "plugin",
+      "distribution": "official-install",
+      "description": "按时间点理解视频画面和语音",
+      "path": null,
+      "license": "Proprietary",
+      "source": {
+        "kind": "official-plugin",
+        "url": null,
+        "plugin": "video-tool",
+        "version": "0.3.6"
+      },
+      "dependencies": [],
+      "reason": "Use the official plugin for its connector/runtime and redistribution terms."
+    },
+    {
+      "id": "visualize:visualize",
+      "name": "visualize",
+      "scope": "plugin",
+      "distribution": "official-install",
+      "description": "制作交互式图表与可视化工具",
+      "path": null,
+      "license": "Proprietary",
+      "source": {
+        "kind": "official-plugin",
+        "url": null,
+        "plugin": "visualize",
+        "version": "1.1.1"
+      },
+      "dependencies": [],
+      "reason": "Use the official plugin for its connector/runtime and redistribution terms."
     }
   ]
 }

@@ -1,5 +1,5 @@
 interface:
   display_name: "Triage"
-  short_description: "Move issues through triage roles"
+  short_description: "对 Issue 和外部 PR 分类、核实与推进状态，并生成可执行的任务简报"
 policy:
   allow_implicit_invocation: false

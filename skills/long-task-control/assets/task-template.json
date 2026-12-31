@@ -1,0 +1,30 @@
+{
+  "task_id": "example-service-verification",
+  "goal": "完成该服务的可重复性能对照，再评估复用工作。",
+  "target": "approved-test-environment",
+  "verification": "固定版本和场景，记录对照命令、原始回执、端到端指标与重复输出结果。",
+  "constraints": [
+    "在授权环境运行，保留原始对照证据。"
+  ],
+  "stop_or_replan": "超过约定成本或对照条件无法成立时，记录已证实结果、缺项和可执行的恢复条件。",
+  "stages": [
+    {
+      "id": "performance",
+      "outcome": "完成短请求、长请求和输出一致性对照。",
+      "required_evidence": [
+        "short",
+        "long",
+        "repeatability"
+      ]
+    },
+    {
+      "id": "reuse",
+      "outcome": "抽取共用逻辑，执行集成回归。",
+      "required_evidence": [
+        "integration"
+      ]
+    }
+  ],
+  "external_review": false,
+  "review_interval_minutes": 90
+}

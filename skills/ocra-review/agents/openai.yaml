@@ -1,0 +1,4 @@
+interface:
+  display_name: "Ocra 技术审查"
+  short_description: "按意图审查改动、方案与回答，区分推荐、排期和实际完成范围"
+  default_prompt: "使用 $ocra-review 只读审查指定材料，按任务意图选择方法。纯代码默认查正确性。请区分已完成、未请求和跳过的检查，并列出证据。"

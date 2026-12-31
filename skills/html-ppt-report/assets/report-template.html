@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>服务配比分析 · HTML 汇报模板</title>
+<style>
+:root{--navy:#102949;--ink:#132c47;--blue:#145bc6;--teal:#007967;--gold:#aa4b12;--muted:#526883;
+  --line:#d6e1ef;--paper:#fff;--bg:#f2f6fb;--night:#102946;--tint:#edf4ff;--good:#eaf7f3;--warn:#fff6eb;
+  --mono:Consolas,"Cascadia Mono","Liberation Mono",monospace;--unit:clamp(15px,1.08vw,18px)}
+*{box-sizing:border-box}
+html{scroll-padding-top:95px;font-size:var(--unit);color:var(--navy);background:var(--bg);font-variant-numeric:tabular-nums;
+  font-family:"Microsoft YaHei UI","PingFang SC","Noto Sans CJK SC",sans-serif}
+body{margin:0;line-height:1.65;background:var(--bg)}
+a{color:var(--blue);text-underline-offset:.22em}
+button,a,input,select,summary{font:inherit}
+button,summary,select{cursor:pointer}
+button{color:inherit;border:0;background:none;padding:0}
+button:disabled{opacity:.45;cursor:default}
+button:hover:not(:disabled),a:hover{color:var(--blue)}
+:focus-visible{outline:3px solid #ec9923;outline-offset:3px}
+h1,h2,h3,p,figure,dl,dd,ul,ol{margin:0}
+h1{font-size:clamp(26px,2.55vw,42px);line-height:1.3;letter-spacing:.005em;font-weight:730}
+h2{font-size:1.23rem;line-height:1.5}
+h3{font-size:1.03rem}
+strong,b{font-weight:700}
+p{line-height:1.75}
+code,pre,kbd{font-family:var(--mono),"Microsoft YaHei UI",sans-serif}
+code{font-size:.96em;overflow-wrap:anywhere;color:#154c8f}
+.sm,.muted,small,figcaption{font-size:.88rem;color:var(--muted)}
+.eyebrow{font-size:.88rem;font-weight:700;color:var(--blue);letter-spacing:.02em}
+.wrap{width:min(1320px,93vw);margin:auto}
+
+/* 顶部栏 */
+header{position:sticky;z-index:5;top:0;border-bottom:1px solid var(--line);background:#fff}
+.mast{height:70px;display:flex;align-items:center;gap:1.4rem}
+.brand{display:flex;align-items:center;gap:.68rem;flex-shrink:0;font-weight:700;font-size:1.11rem}
+.brand svg{width:36px;height:36px}
+.brand small{display:block;font-weight:400;line-height:1.25;font-size:.76rem}
+.mast nav{display:flex;align-self:stretch;justify-content:center;gap:clamp(.52rem,1.58vw,1.8rem);flex:1;white-space:nowrap;overflow:auto;scrollbar-width:none}
+.mast nav a{color:#47607b;display:flex;align-items:center;font-size:.95rem;position:relative;text-decoration:none}
+.mast nav a[aria-current]{color:var(--blue);font-weight:700}
+.mast nav a[aria-current]:after{content:"";height:4px;border-radius:3px;position:absolute;left:0;right:0;bottom:0;background:var(--blue)}
+.print{display:flex;align-items:center;gap:.45rem;color:var(--muted);font-size:.88rem;white-space:nowrap}
+.print svg{width:20px;height:20px}
+
+/* 页卡 */
+main{padding-top:clamp(18px,3.4vh,40px)}
+.sheet{background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 6px 25px #253e6310;
+  padding:clamp(22px,2.55vw,44px) clamp(24px,3.1vw,58px);display:grid;gap:1.2rem}
+.sheet[hidden]{display:none}
+.lead{margin-top:.55rem;color:var(--muted);font-size:1.065rem;line-height:1.7}
+.cover h1{font-size:clamp(30px,2.9vw,48px)}
+.cover .lead{font-size:1.15rem}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:1.22rem;align-items:start}
+.pair.six{grid-template-columns:1.28fr 1fr}
+.pair>*{min-width:0}
+.stack{display:grid;gap:1rem;min-width:0;align-content:start}
+.block{border:1px solid var(--line);border-radius:9px;padding:1.05rem 1.25rem;min-width:0}
+.titleline{display:flex;gap:.8rem;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:.65rem}
+.cap{font-size:.85rem;color:var(--muted)}
+.hint{display:flex;gap:1rem;padding:.82rem 1.05rem;align-items:baseline;background:var(--tint);border-left:4px solid var(--blue);border-radius:0 6px 6px 0}
+.hint>b{flex:none;color:var(--blue)}
+.hint.good{background:var(--good);border-color:var(--teal)}
+.hint.good>b{color:var(--teal)}
+.hint.warn{background:var(--warn);border-color:var(--gold)}
+.hint.warn>b{color:var(--gold)}
+
+/* 封面入口与目录 */
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.entry{display:grid;gap:.3rem;border:1px solid var(--line);border-radius:10px;padding:1.05rem 1.2rem;background:#fbfdff;text-decoration:none;color:var(--navy)}
+.entry:hover{border-color:#a9c5e8;background:#f4f9ff;color:var(--navy)}
+.entry .no{font-size:.85rem;font-weight:700;color:var(--blue);letter-spacing:.04em}
+.entry strong{font-size:1.05rem}
+.entry span:last-child{color:var(--muted);font-size:.95rem;line-height:1.6}
+.toc{display:flex;flex-wrap:wrap;gap:.4rem .5rem}
+.toc a{font-size:.9rem;font-weight:600;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:.22rem .8rem;text-decoration:none}
+.toc a:hover{color:var(--blue);border-color:#a9c5e8}
+
+/* KPI 与组件 */
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.kpi{border:1px solid var(--line);border-radius:9px;padding:.9rem 1.15rem;background:#fff}
+.kpi .n{font-size:2rem;font-weight:740;line-height:1.3;color:var(--blue)}
+.kpi .n span{font-size:.55em;font-weight:650;margin-left:.15em}
+.kpi.teal .n{color:var(--teal)}
+.kpi .t{color:var(--muted);font-size:.9rem;margin-top:.15rem}
+.list{padding:0;margin:0;list-style:none}
+.list li{margin:0;padding:.65rem 0;border-bottom:1px solid var(--line);line-height:1.65}
+.list li:first-child{padding-top:0}
+.list li:last-child{border:0;padding-bottom:0}
+.tablewrap{overflow:auto;max-width:100%;border:1px solid var(--line);border-radius:8px}
+table{width:100%;border-collapse:collapse;font-size:.94rem}
+td,th{padding:.62rem .8rem;text-align:left;border-bottom:1px solid #e0e9f3;line-height:1.55;vertical-align:middle}
+th{background:#edf3fa;color:#38516b;font-weight:650;white-space:nowrap}
+td:first-child{font-weight:600}
+tr:last-child>td{border-bottom:0}
+.numeric td:not(:first-child),.numeric th:not(:first-child){text-align:right;white-space:nowrap}
+.decision td:first-child{width:18%}
+.decision td:last-child{width:26%;font-weight:650;color:#125b9a}
+.term{min-width:0;overflow:hidden;background:var(--night);color:#f3f8ff;border-radius:9px}
+.term .bar{display:flex;align-items:center;justify-content:space-between;gap:.7rem;padding:.6rem 1rem;font-size:.87rem;color:#c7dbf4;border-bottom:1px solid #ffffff21}
+.term .bar span:before{content:"›_";font:bold 1.05rem var(--mono);color:#8eedcf;margin-right:.5rem}
+.term pre{font-size:.9rem;line-height:1.58;overflow-wrap:anywhere;white-space:pre-wrap;padding:.9rem 1rem;margin:0}
+.copy{font-size:.82rem;color:white;border:1px solid #6987a7;border-radius:5px;padding:.14rem .65rem;white-space:nowrap}
+.copy:hover:not(:disabled){color:#fff;background:#31557f}
+.def>div{padding:.6rem 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:7.6rem auto;gap:.55rem}
+.def>div:first-child{padding-top:0}
+.def>div:last-child{padding-bottom:0;border:0}
+.def dt{color:var(--blue);font-weight:700}
+.def dd{color:#28445f}
+details{border-top:1px solid var(--line);padding-top:.7rem}
+summary{color:var(--blue);font-weight:600}
+details[open] summary{margin-bottom:.7rem}
+.track{border-left:2px solid #bcd7f3;margin-left:.4rem;padding-left:1.45rem}
+.event{position:relative;margin-bottom:1rem}
+.event:last-child{margin-bottom:0}
+.event:before{content:"";position:absolute;left:-1.9rem;top:.45rem;background:var(--blue);width:.72rem;height:.72rem;border-radius:50%;box-shadow:0 0 0 4px #e5effe}
+.event:last-child:before{background:var(--teal);box-shadow:0 0 0 4px #d8f2ec}
+.event time{font-weight:700;color:#1856aa;margin-right:.7rem}
+.tabs{display:inline-flex;background:#eaf0f8;border-radius:7px;padding:4px;gap:3px;font-size:.88rem;color:#466281;flex-wrap:wrap}
+.tabs button{padding:.3rem .7rem;border-radius:5px}
+.tabs button[aria-pressed=true]{background:#fff;color:var(--blue);font-weight:700;box-shadow:0 1px 4px #15315424}
+.panel[hidden]{display:none}
+
+/* 图表 */
+.chart svg{width:100%;height:auto;display:block;max-height:270px}
+.chart svg text{font-size:12px;fill:#526883}
+.chart svg .val{fill:var(--ink);font-weight:700}
+.chart svg .grid{stroke:#e2eaf4;stroke-width:1}
+.chart svg .axis{stroke:#c7d5e4;stroke-width:1}
+.legend{display:flex;gap:1.2rem;align-items:center;color:var(--muted);font-size:.85rem;margin-top:.4rem}
+.legend em{display:inline-block;margin-right:.35rem;width:16px;height:4px;vertical-align:middle;border-radius:4px}
+
+/* 翻页栏 */
+.pages{display:flex;align-items:center;gap:1rem;padding:1.05rem 0 1.5rem}
+.pages .counter{display:flex;gap:.75rem;align-items:center;font-size:.91rem;font-weight:700;color:var(--blue)}
+.meter{width:112px;height:4px;border-radius:2px;overflow:hidden;background:#d5e1ee}
+.meter i{display:block;height:100%;background:var(--blue);width:0}
+.push{flex:1}
+.navbtn{padding:.5rem 1.05rem;background:#fff;border:1px solid #c7d6e7;font-size:.95rem;border-radius:7px;font-weight:600}
+.navbtn.next{background:#155bbd;color:#fff;border-color:#155bbd}
+.navbtn.next:hover{background:#0e479b;color:#fff}
+#notice{position:fixed;bottom:2rem;left:50%;transform:translateX(-50%);background:#102949;border-radius:7px;color:#fff;padding:.65rem 1.2rem;display:none;z-index:7}
+
+/* 响应与矮屏适配 */
+@media (max-width:1150px){.mast{height:auto;flex-wrap:wrap;gap:0;padding-top:.5rem}
+  .brand{margin-right:auto}.mast nav{order:3;width:100%;flex:0 0 100%;justify-content:space-between;gap:1rem;height:43px}
+  .wrap{width:94vw}html{scroll-padding-top:120px}.pair.six{grid-template-columns:1fr 1fr}}
+@media (max-width:940px){.pair,.pair.six,.cards3,.kpis{grid-template-columns:1fr}}
+@media (max-width:840px){.wrap{width:94vw}.sheet{border-radius:9px;gap:1rem;padding:1.2rem}
+  .brand{font-size:1rem}.brand small{font-size:.7rem}.mast nav{justify-content:flex-start}main{padding-top:13px}
+  h1{font-size:1.68rem}.lead{font-size:1rem}.pages{gap:.6rem}.pages .sm{display:none}.meter{width:62px}
+  .hint{gap:.45rem;display:grid}.term pre{font-size:.85rem}.decision{min-width:0}}
+@media screen and (min-width:1151px) and (max-height:820px){
+  .mast{height:59px}main{padding-top:16px}.sheet{gap:.9rem;padding:1.35rem 2.4rem}
+  .cover h1{font-size:2.35rem}.chart svg{max-height:205px}.kpi .n{font-size:1.7rem}.pages{padding:.8rem 0}}
+@media screen and (min-width:1151px) and (max-height:745px){
+  .mast{height:52px}main{padding-top:10px}.sheet{gap:.72rem;padding:1.05rem 2.2rem}
+  .cover h1{font-size:2.05rem}.chart svg{max-height:180px}.kpi .n{font-size:1.5rem}.hint{padding:.62rem 1rem}}
+
+/* 打印：每页一页 A4 横向 */
+@media print{
+  @page{size:A4 landscape;margin:12mm}
+  html,body{background:#fff;font-size:11px}
+  header,.pages,.copy,.no-print,#notice,.tabs{display:none!important}
+  .wrap{width:100%}main{padding:0}
+  .sheet,.sheet[hidden]{display:block!important;border:none;box-shadow:none;break-before:page;padding:0}
+  .sheet:first-child{break-before:auto}
+  .sheet>*{margin-bottom:.95rem;break-inside:avoid}
+  .sheet:before{content:attr(data-print);display:block;font-weight:700;color:#426897;margin-bottom:.6rem}
+  .term,.term pre,.term .bar{background:#f4f7fc!important;color:#112f4b!important}
+  .term{border:1px solid #879eb3}
+  .chart svg{max-height:170px}
+  .panel[hidden]{display:block!important}
+  details{display:block}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap mast">
+  <div class="brand">
+    <svg viewBox="0 0 38 38" fill="none" aria-hidden="true"><rect width="38" height="38" rx="9" fill="#145bc6"/><path d="M9 11h20M9 26h20M9 18.5h5l3-5 4 10 3-5h5" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div>示例报告<small>服务配比分析 · HTML 模板</small></div>
+  </div>
+  <nav id="topnav" aria-label="章节"></nav>
+  <button class="print" id="print" type="button">
+    <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" aria-hidden="true"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6zM16 11.5h2"/></svg>打印 / PDF
+  </button>
+</div></header>
+
+<main class="wrap">
+
+  <!-- 1 封面 -->
+  <section class="sheet cover" id="cover" data-nav="封面">
+    <div>
+      <p class="eyebrow">示例报告 · 模板</p>
+      <h1>服务配比分析｜怎样从运行日志判断 P/D 是否合适</h1>
+      <p class="lead">先看排队，再看缓存与交接，最后用数据核对配比。</p>
+    </div>
+    <div class="cards3">
+      <a class="entry" href="#overview"><span class="no">01</span><strong>负载 · 先看哪里慢</strong><span>首字慢查 P 排队；出字慢查 D 生成。</span></a>
+      <a class="entry" href="#method"><span class="no">02</span><strong>方法 · 怎么算</strong><span>Waiting、TTFT、TPOT 各自的统计口径。</span></a>
+      <a class="entry" href="#decision"><span class="no">03</span><strong>结论 · 怎么调</strong><span>什么情况保持，什么情况加 P 或 D。</span></a>
+    </div>
+    <div>
+      <p class="cap" style="margin-bottom:.4rem">目录</p>
+      <nav class="toc" id="toc" aria-label="目录"></nav>
+    </div>
+    <p class="sm">模板示例 · 所有数字均为演示数据</p>
+  </section>
+
+  <!-- 2 总览 -->
+  <section class="sheet" id="overview" data-nav="总览" hidden>
+    <div>
+      <h1>三台 P 都在排队，先别急着调配比</h1>
+      <p class="lead">看排队趋势 → 比未命中输入量 → 看 D 是否有余量。</p>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><div class="n">17.5<span> 笔</span></div><div class="t">高峰时 P1 平均等待</div></div>
+      <div class="kpi"><div class="n">15.3<span> 笔</span></div><div class="t">高峰时 P2 平均等待</div></div>
+      <div class="kpi teal"><div class="n">≤2<span> 笔</span></div><div class="t">D 端等待峰值</div></div>
+    </div>
+    <div class="pair">
+      <figure class="block chart">
+        <div class="titleline"><h2>各节点等待请求数</h2><span class="cap">单位：笔</span></div>
+        <svg viewBox="0 0 640 240" role="img" aria-label="高峰期三台 P 的等待请求数都明显高于高峰前">
+          <line class="grid" x1="56" y1="24" x2="620" y2="24"/>
+          <line class="grid" x1="56" y1="82.7" x2="620" y2="82.7"/>
+          <line class="grid" x1="56" y1="141.3" x2="620" y2="141.3"/>
+          <line class="axis" x1="56" y1="200" x2="620" y2="200"/>
+          <text x="46" y="28" text-anchor="end">24</text>
+          <text x="46" y="87" text-anchor="end">16</text>
+          <text x="46" y="145" text-anchor="end">8</text>
+          <text x="46" y="204" text-anchor="end">0</text>
+          <!-- P1: 2 / 17 -->
+          <rect x="104" y="185.3" width="52" height="14.7" rx="2" fill="var(--blue)"/>
+          <rect x="164" y="75.3" width="52" height="124.7" rx="2" fill="var(--teal)"/>
+          <text class="val" x="130" y="179" text-anchor="middle">2</text>
+          <text class="val" x="190" y="69" text-anchor="middle">17</text>
+          <text x="160" y="222" text-anchor="middle">P1</text>
+          <!-- P2: 20 / 15 -->
+          <rect x="274" y="53.3" width="52" height="146.7" rx="2" fill="var(--blue)"/>
+          <rect x="334" y="90" width="52" height="110" rx="2" fill="var(--teal)"/>
+          <text class="val" x="300" y="47" text-anchor="middle">20</text>
+          <text class="val" x="360" y="84" text-anchor="middle">15</text>
+          <text x="330" y="222" text-anchor="middle">P2</text>
+          <!-- P3: 1 / 18 -->
+          <rect x="444" y="192.7" width="52" height="7.3" rx="2" fill="var(--blue)"/>
+          <rect x="504" y="68" width="52" height="132" rx="2" fill="var(--teal)"/>
+          <text class="val" x="470" y="186" text-anchor="middle">1</text>
+          <text class="val" x="530" y="62" text-anchor="middle">18</text>
+          <text x="500" y="222" text-anchor="middle">P3</text>
+        </svg>
+        <div class="legend"><span><em style="background:var(--blue)"></em>高峰前</span><span><em style="background:var(--teal)"></em>高峰时</span></div>
+        <figcaption class="cap">示例数据；纵轴为每次采样的平均等待笔数。</figcaption>
+      </figure>
+      <div class="stack">
+        <div class="block">
+          <div class="titleline"><h2>读图</h2><span class="cap">三点结论</span></div>
+          <ul class="list">
+            <li>高峰时三台 P 都有等待，不是单台积压。</li>
+            <li>高峰前 P2 已在排队，先查请求是否集中。</li>
+            <li>下一步比较各台未命中的输入量，再判断是否加 P。</li>
+          </ul>
+        </div>
+        <div class="hint good"><b>判断</b><span>单台积压先查分流；多台持续排队，再看 D 的余量与出字速度。</span></div>
+      </div>
+    </div>
+    <p class="sm">口径：Waiting 为每次采样时的等待笔数；来源：示例日志。</p>
+  </section>
+
+  <!-- 3 方法 -->
+  <section class="sheet" id="method" data-nav="方法" hidden>
+    <div>
+      <h1>三个指标，各自的统计口径</h1>
+      <p class="lead">先对齐分母和统计窗口，再比较数值。</p>
+    </div>
+    <div class="pair six">
+      <div class="block">
+        <div class="titleline"><h2>指标怎么读</h2><span class="cap">同口径才可比</span></div>
+        <div class="tablewrap">
+          <table>
+            <thead><tr><th>指标</th><th>怎么读</th><th>注意</th></tr></thead>
+            <tbody>
+              <tr><td>Waiting</td><td>每次采样时正在等待的请求数</td><td>瞬时值；同一请求会重复出现</td></tr>
+              <tr><td>TTFT</td><td>从发送到收到首个 Token 的时长</td><td>要含排队时间，不能只看 P 端</td></tr>
+              <tr><td>TPOT</td><td>首字后每个输出 Token 的平均耗时</td><td>排除失败和输出不足 2 的请求</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="term">
+          <div class="bar"><span>统计命令示例</span><button class="copy" type="button" data-copy="cmd1">复制命令</button></div>
+          <pre id="cmd1">awk -v day='12-18' -v lo='08:00' -v hi='08:30' '
+  $0 ~ day &amp;&amp; /Waiting: *[0-9]+ reqs/ {
+    match($0, /Waiting: *[0-9]+/)
+    w = substr($0, RSTART+8, RLENGTH-8)+0
+    n++; s+=w; if (w&gt;max) max=w }
+END { print n, s/n, max }' p.*.log</pre>
+        </div>
+        <div class="block">
+          <div class="titleline">
+            <h2>同一指标，两种口径</h2>
+            <div class="tabs no-print" data-tabs role="group" aria-label="口径切换">
+              <button type="button" data-tab="paneA" aria-pressed="true">采样值</button>
+              <button type="button" data-tab="paneB" aria-pressed="false">请求级</button>
+            </div>
+          </div>
+          <p class="panel" id="paneA">Waiting 是采样时刻的等待笔数。同一笔请求会出现在多次采样中，不能当作单笔等待时长。</p>
+          <p class="panel" id="paneB" hidden>单笔请求的排队时长需要按请求 ID 对齐进入与离开队列的时间。</p>
+        </div>
+        <p class="sm">口径：Waiting 是快照，不是请求级等待时长；比较时使用相同长度时间窗。</p>
+      </div>
+    </div>
+    <div class="hint"><b>提醒</b><span>先同口径，再下结论：任何跨页比较都要写明统计窗口与过滤条件。</span></div>
+    <p class="sm">完整命令与边界条件放在 PPT 演讲者备注。</p>
+  </section>
+
+  <!-- 4 结论 -->
+  <section class="sheet" id="decision" data-nav="结论" hidden>
+    <div>
+      <h1>当前 3∶1 保留：先查分流，再加 P</h1>
+      <p class="lead">P 在排队而 D 有余量时，调整配比才成立。</p>
+    </div>
+    <div class="tablewrap">
+      <table class="decision">
+        <thead><tr><th>判断</th><th>KV 到齐后的队列</th><th>出字速度</th><th>下一步</th></tr></thead>
+        <tbody>
+          <tr><td>有余量</td><td>短时排队，高峰后很快清空</td><td>TPOT 与平时相近</td><td>保持配比，继续观察</td></tr>
+          <tr><td>接近上限</td><td>排队反复出现，消退变慢</td><td>TPOT 随并发升高</td><td>用同类请求复测</td></tr>
+          <tr><td>持续吃紧</td><td>等待数连续增加，高峰后仍积压</td><td>TPOT 持续高于平时</td><td>评估增加 D 或调整配比</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="hint good"><b>结论</b><span>P 持续排队、D 仍有余量 → 保持 3∶1，先排查分流与网关。</span></div>
+    <p class="sm">示例数据，仅用于演示模板。来源：示例日志 12-18 高峰段。</p>
+  </section>
+
+</main>
+
+<footer class="wrap pages no-print" aria-label="翻页">
+  <button class="navbtn" id="prev" type="button">上一页</button>
+  <span class="counter"><span id="pos">01 / 04</span><span class="meter"><i></i></span></span>
+  <span class="push"></span>
+  <button class="navbtn next" id="next" type="button">下一页</button>
+</footer>
+<div id="notice" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+const $=s=>document.querySelector(s), all=s=>Array.from(document.querySelectorAll(s));
+const pages=all("section.sheet");
+let at=0,tm;
+function toast(s){const el=$("#notice");el.textContent=s;el.style.display="block";clearTimeout(tm);tm=setTimeout(()=>el.style.display="none",2300)}
+
+/* 由 section[data-nav] 自动生成顶部导航与封面目录 */
+pages.forEach((p,n)=>{
+  const label=p.dataset.nav||p.id;
+  if($("#topnav")){const a=document.createElement("a");a.href="#"+p.id;a.textContent=label;$("#topnav").append(a)}
+  if($("#toc")){const a=document.createElement("a");a.href="#"+p.id;a.textContent=label;$("#toc").append(a)}
+  if(!p.dataset.print)p.dataset.print=(document.title+"   /   "+(n+1)+"   "+label);
+});
+all("section details").forEach(d=>{d.dataset.topic=d.querySelector("summary")?.textContent||""});
+
+function current(){const id=(location.hash||"").slice(1);const i=pages.findIndex(p=>p.id===id);return i<0?0:i}
+function page(){
+  at=current();
+  pages.forEach((p,n)=>p.hidden=n!==at);
+  all("#topnav a").forEach((a,n)=>{if(n===at)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+  $("#prev").disabled=at===0;
+  $("#next").textContent=at===pages.length-1?"回到第一页":"下一页";
+  $("#pos").textContent=String(at+1).padStart(2,"0")+" / "+String(pages.length).padStart(2,"0");
+  $(".meter i").style.width=(100*(at+1)/pages.length)+"%";
+  window.scrollTo(0,0);
+}
+function go(n){if(!pages[n])return;const id=pages[n].id;if(location.hash==="#"+id)page();else location.hash=id}
+window.addEventListener("hashchange",page);
+$("#prev").onclick=()=>go(at-1);
+$("#next").onclick=()=>go((at+1)%pages.length);
+document.addEventListener("keydown",ev=>{
+  if(ev.altKey||ev.metaKey||ev.ctrlKey||ev.target.closest("input,select,textarea,[contenteditable]"))return;
+  const k=ev.key;
+  const v=k==="ArrowRight"||k==="PageDown"?at+1:k==="ArrowLeft"||k==="PageUp"?at-1:/^[1-9]$/.test(k)?+k-1:k==="Home"?0:k==="End"||k==="0"?pages.length-1:null;
+  if(v!==null&&pages[v]){ev.preventDefault();go(v)}
+});
+$("#print").onclick=()=>window.print();
+
+/* 复制按钮：data-copy 指向元素 id */
+all("[data-copy]").forEach(b=>b.onclick=async()=>{
+  const el=document.getElementById(b.dataset.copy),s=el?el.textContent:"";
+  try{await navigator.clipboard.writeText(s);toast("已复制")}
+  catch{const r=document.createRange();r.selectNodeContents(el);const sel=getSelection();sel.removeAllRanges();sel.addRange(r);let ok=false;try{ok=document.execCommand("copy")}catch{};toast(ok?"已复制":"已选中，请按 Ctrl+C 复制")}
+});
+
+/* Tabs：data-tabs 组内按钮 data-tab="panelId" */
+all("[data-tabs]").forEach(group=>{
+  const btns=Array.from(group.querySelectorAll("button[data-tab]"));
+  function select(id){
+    btns.forEach(b=>{
+      const pane=document.getElementById(b.dataset.tab);
+      const on=b.dataset.tab===id;
+      b.setAttribute("aria-pressed",String(on));
+      if(pane)pane.hidden=!on;
+    });
+  }
+  btns.forEach(b=>b.onclick=()=>select(b.dataset.tab));
+});
+
+/* 初始化 */
+if(location.hash.split("#")[1]&&!pages.some(p=>p.id===location.hash.slice(1)))history.replaceState(null,"","#"+pages[0].id);
+page();
+</script>
+</body>
+</html>

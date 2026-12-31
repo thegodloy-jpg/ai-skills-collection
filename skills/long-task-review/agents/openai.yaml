@@ -1,0 +1,4 @@
+interface:
+  display_name: "长任务独立审查"
+  short_description: "通过独立模型复核长任务的实验方向和阶段验收，支持按任务配置巡检频率"
+  default_prompt: "使用 $long-task-review 独立复核当前检查点，并给出有证据的下一步建议。"

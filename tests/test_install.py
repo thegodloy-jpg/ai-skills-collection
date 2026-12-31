@@ -53,13 +53,31 @@ class InstallTests(unittest.TestCase):
     def test_all_installs_exactly_bundled_entries(self):
         catalog = json.loads((REPO_ROOT / "catalog.json").read_text(encoding="utf-8-sig"))
         expected = {entry["name"] for entry in catalog["skills"] if entry["distribution"] == "bundled"}
-        self.assertEqual(len(expected), 33)
+        self.assertEqual(len(expected), 38)
         with tempfile.TemporaryDirectory() as temporary:
             destination = Path(temporary) / "skills"
             result = self.run_installer(destination, "--all")
             self.assertEqual(result.returncode, 0, result.stderr)
             self.assertEqual({path.name for path in destination.iterdir()}, expected)
             self.assertTrue(all((destination / name / "SKILL.md").is_file() for name in expected))
+
+    def test_review_installs_controller_once(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            destination = Path(temporary) / "skills"
+            result = self.run_installer(destination, "--skills", "long-task-review")
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual({p.name for p in destination.iterdir()},
+                             {"long-task-review", "long-task-control"})
+            self.assertTrue((destination / "long-task-control/scripts/taskctl.py").is_file())
+
+    def test_product_template_cannot_be_installed_as_source(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            destination = Path(temporary) / "skills"
+            result = self.run_installer(destination, "--skills", "html-ppt-report",
+                                        "openai-templates:artifact-template-project-tracker")
+            self.assertEqual(result.returncode, 1, result.stderr)
+            self.assertIn("requires official installation", result.stderr)
+            self.assertFalse(destination.exists())
 
     def test_performance_skill_installs_required_siblings(self):
         with tempfile.TemporaryDirectory() as temporary:

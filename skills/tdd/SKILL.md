@@ -1,6 +1,6 @@
 ---
 name: tdd
-description: Test-driven development. Use when the user wants to build features or fix bugs test-first, mentions "red-green-refactor", or wants integration tests.
+description: "采用测试驱动开发实现功能或修复缺陷。适用于明确要求先写测试、红灯—绿灯—重构循环或集成测试的场景。"
 ---
 
 # Test-Driven Development

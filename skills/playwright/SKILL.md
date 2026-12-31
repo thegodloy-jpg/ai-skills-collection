@@ -1,7 +1,9 @@
 ---
 name: "playwright"
-description: "Use when the task requires automating a real browser from the terminal (navigation, form filling, snapshots, screenshots, data extraction, UI-flow debugging) via `playwright-cli` or the bundled wrapper script."
+description: "通过 playwright-cli 或配套包装脚本，从终端自动操作真实浏览器。适用于网页导航、填写表单、页面快照、截图、数据提取和交互流程调试。"
 ---
+
+<!-- Collection change: localized the skill description into Chinese. -->
 
 
 # Playwright CLI Skill

@@ -1,10 +1,53 @@
 # 表内展示契约
 
-用于在已有的性能工作簿中呈现已核实的运行配置和场景 SLA。此步骤不计算新指标，不把单次实验认定为基线，也不替代基线/调优对比。
+用于新建单组实测双页报告，或局部补充已有工作簿的环境与场景信息。
 
-## 输入与作用范围
+## 单组双页报告
 
-使用 UTF-8 JSON，`sheets` 数组中的 `sheet` 必须与工作簿的表名完全一致。每项可选择填写 `hardware_text`（D 列）、`software_text`（E 列）、`parallelism_text`（F 列）以及 `scenarios`。后者用 `name` 与 G 列中现有场景名称精确匹配；可显式给出 `display_name`、`sla_text`、`feature_text`，分别作用于 G、H、I 列。文本覆盖对应单元格；未提供的字段不改动。比较工作簿不允许改 G 列名称，避免破坏场景匹配。长命令显示不全时，可显式配置 `software_column_width` 和 `data_row_height` 以调整 E 列宽与数据行高；缺省不改变原布局。脚本只处理使用区域不超过 1000 行、26 列的标准性能工作簿；超出或无法确定合并场景块时停止。
+使用 `build_single_perf_xlsx.py`。第一页“说明”列出来源、工作表指引、指标、单位及高亮读法。第二页默认打开，表头有底色，A:F 按运行合并、G:I 按场景合并，J:U 一行一个测点。U 为 QPS。启动命令与版本放在 E 列。D 列使用 CPU、NPU、内存、存储、网络五行文字，硬件未知项留空，省略机器 IP 与采集时间。单组页不添加性能梗概、备注列、对比列或第三个运行配置页。基线/调优工作簿按原有列契约处理。
+
+单组 JSON 使用下列扁平结构。例中的数值和名称仅演示字段，实际清单使用本次测量依据。
+
+```json
+{
+  "sheet": "单组实测",
+  "model_name": "模型名",
+  "model_parameters": "总参数、激活参数与量化精度",
+  "card_machine": "机型、卡数与互联方式",
+  "hardware": {"cpu": "处理器型号", "npu": "型号、数量与单卡容量", "memory": "内存配置", "storage": "存储配置", "network": "网络配置"},
+  "software_text": "推理引擎及版本\n测试执行命令：\n对应运行的完整命令",
+  "parallelism_text": "本次并行策略",
+  "sources": ["core_metrics.csv", "sla_search_results.csv"],
+  "scenarios": [{
+    "name": "对话",
+    "display_name": "对话(2K/2K) - 中短对话",
+    "tpot_limit_ms": 60,
+    "ttft_limit_s": 8,
+    "eligible_concurrency": [1, 4],
+    "features": [{"name": "SmartDecoding", "basis": "user", "source": "用户确认本次运行的展示名称"}]
+  }]
+}
+```
+
+场景用原生 CSV 名，`display_name` 可选。显式提供场景清单时，须与 CSV 中场景一一对应。CSV 必须有同一组原生测点的场景、并发、长度、请求/输出/总吞吐和 TTFT/TPOT 均值与 P90。原生 TTFT 单位为 ms，M/N 转为秒，O/P 保持 ms。重复场景并发、未识别场景、缺失必需指标均停止发布。1M 场景与其他场景采用同一判定规则。
+
+两项上限及经原始数据核实的 `eligible_concurrency` 一并提供后，按指标选出同时达标的最高并发，浅绿标记 J:T。未提供依据、合格列表为空或无人达标时留白。可选 `sla_text` 仅用于展示；数值门限可直接生成 H 列文字。原始前缀配置比例写“前缀比例”。每次生成后核对原始 CSV 与 Excel 的 J:U 十二列，包括 S×J=T。发布为新的文件。
+
+## 加速特性
+
+I 列标题为“实际加速特性”。每个场景的 `features` 是有序数组，每项单独写 `name`、`basis`、`source`。当 `basis` 为 `runtime`，来源填该次运行中支持该名称的启动配置、日志或已核实记录。当 `basis` 为 `user`，来源填用户明确指定该展示名的依据。来源保留在清单中；I 列只显示名称。
+
+| 名称 | 对应能力 |
+| --- | --- |
+| `SmartDecoding` | 投机解码 |
+| `SmartKVCache` | KV 缓存卸载 |
+| `SmartKVSparse` | KV 稀疏化 |
+
+多个已确认的 Wings 名称按输入顺序用 `+` 拼接，如 `SmartDecoding+SmartKVSparse`。其他优化保留实测原名并逐项换行，如 `DSpark投机推理(5 tokens)`、`MC2层次通信`。MTP、DSpark、IndexCache、前缀缓存开关本身不足以确定 Wings 产品映射。Qwen4 样例按用户指定展示 `SmartDecoding`；GLM 样例的两项组合仅属于对应运行。未提供特性的单组新表 I 列留空。
+
+## 已有工作簿局部格式化
+
+使用 UTF-8 JSON，`sheets` 中的 `sheet` 须与工作簿表名完全一致。每页可提供 `hardware_text`（D）、`software_text`（E）、`parallelism_text`（F）及 `scenarios`。场景的 `name` 与原 G 列精确匹配，`display_name`、`sla_text`、`features` 分别更新 G、H、I。未指定字段保留。比较表按原 G 列匹配，禁止改场景名。可用 `software_column_width` 和 `data_row_height` 调整长命令的显示。脚本处理最多 1000 行、26 列的标准工作簿，遇到不明确的合并区域会报错。
 
 ```json
 {
@@ -19,7 +62,7 @@
         {
           "name": "<工作簿中已有的场景名>",
           "sla_text": "TPOT≤70ms\nTTFT≤9秒",
-          "feature_text": "<实际使用或用户指定的加速特性>",
+          "features": [{"name": "SmartDecoding", "basis": "user", "source": "用户确认本场景展示名"}],
           "tpot_limit_ms": 70,
           "ttft_limit_s": 9,
           "eligible_concurrency": [1, 2]
@@ -30,7 +73,7 @@
 }
 ```
 
-以上数字仅示意字段结构，不是可直接使用的数据。启动命令保持已核实原文的换行、引号及变量，不能混合不同运行或包含密码、token、私钥。明确每个 sheet 对应的运行与证据状态；发现命令、软件版本或运行角色不明时不猜测。加速特性按实际运行或用户的明确映射填写，不自动将 DSpark 映射成已验收的产品功能。避免重复写入已有的并行配置或“历史补充”段落。
+以上数字仅示意字段结构。新清单使用 `features`，旧局部格式化清单可继续传 `feature_text`。同一场景只接受其一。两者都省略时保留该单元格，显式传 `features: []` 则清空。启动命令保持已核实原文的换行、引号及变量，不能混合不同运行或包含密码、token、私钥。避免重复写入已有并行配置。
 
 ## 软件版本与启动命令
 

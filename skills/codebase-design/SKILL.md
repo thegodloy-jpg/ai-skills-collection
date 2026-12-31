@@ -1,6 +1,6 @@
 ---
 name: codebase-design
-description: Shared vocabulary for designing deep modules. Use when the user wants to design or improve a module's interface, find deepening opportunities, decide where a seam goes, make code more testable or AI-navigable, or when another skill needs the deep-module vocabulary.
+description: "提供深层模块设计的共享概念与术语。适用于设计或改进模块接口、寻找模块深化机会、划分依赖与实现边界、提升可测试性和代码可理解性，以及其他技能需要使用深层模块设计概念的场景。"
 ---
 
 # Codebase Design

@@ -1,6 +1,6 @@
 ---
 name: grilling
-description: Grill the user relentlessly about a plan, decision, or idea. Use when the user wants to stress-test their thinking, or uses any 'grill' trigger phrases.
+description: "围绕计划、决策或想法逐轮深入追问，检验假设并澄清判断依据。适用于希望推敲思路、对方案进行压力检验，或明确要求 grill 式追问的场景。"
 ---
 
 Interview the user relentlessly until you reach a shared understanding. Map this as a **design tree**: every decision branches into the decisions that hang off it.

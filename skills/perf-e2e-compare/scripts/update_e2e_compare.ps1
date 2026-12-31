@@ -1,4 +1,4 @@
-[CmdletBinding()]
+﻿[CmdletBinding()]
 param(
     [Parameter(Mandatory = $true)]
     [string]$WorkbookPath,
@@ -17,10 +17,17 @@ param(
 
     [string]$BackupPath,
 
-    [switch]$ClearMisplacedComparisonFromNotes
+    [switch]$ClearMisplacedComparisonFromNotes,
+
+    [switch]$InitializeGeneratedFeatures
 )
 
 $ErrorActionPreference = 'Stop'
+if ($PSVersionTable.PSEdition -eq 'Desktop' -and
+    ($core = Get-Command pwsh.exe -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1)) {
+    & (Join-Path $PSScriptRoot 'invoke_excel_core.ps1') -Executable $core.Source -ScriptPath $PSCommandPath -BoundParameters $PSBoundParameters
+    return
+}
 $culture = [Globalization.CultureInfo]::InvariantCulture
 
 Add-Type @"
@@ -115,6 +122,53 @@ function Normalize-Scenario {
     param([object]$Value)
     if ($null -eq $Value) { return '' }
     return [regex]::Replace(([string]$Value).Trim(), '\s+', ' ')
+}
+
+# Read the whole column in one COM call. Formula preserves the distinction
+# between literal feature text and an existing worksheet formula.
+function Get-FeatureColumn {
+    param([object]$Sheet, [int]$LastRow)
+    $range = $null
+    try {
+        $range = $Sheet.Range("I1:I$LastRow")
+        foreach ($value in $range.Formula) { [string]$value }
+    }
+    finally { Release-ComObject $range }
+}
+
+function Initialize-GeneratedFeatures {
+    param([object]$Cells, [string[]]$Before, [string]$Header, [string]$GeneratedText)
+    if ($Before[0] -cne $Header) { throw "Not a freshly generated feature column: expected $Header." }
+    for ($i = 1; $i -lt $Before.Count; $i++) {
+        if ($Before[$i] -cne '' -and $Before[$i] -cne $GeneratedText) {
+            throw "Refusing to clear existing feature content at I$($i + 1)."
+        }
+    }
+    Set-CellText $Cells 1 9 '实际加速特性'
+    for ($i = 1; $i -lt $Before.Count; $i++) {
+        if ($Before[$i] -ceq '') { continue }
+        $cell = $null
+        $area = $null
+        try {
+            $cell = $Cells.Item(($i + 1), 9)
+            $area = $cell.MergeArea
+            [void]$area.ClearContents()
+        }
+        finally { Release-ComObject $area; Release-ComObject $cell }
+    }
+}
+
+function Assert-FeatureColumn {
+    param([object]$Sheet, [int]$LastRow, [string[]]$Before, [bool]$Generated)
+    $after = @(Get-FeatureColumn $Sheet $LastRow)
+    if ($after.Count -ne $Before.Count) { throw "Saved feature column length changed: $($Sheet.Name)." }
+    for ($i = 0; $i -lt $Before.Count; $i++) {
+        $expected = $Before[$i]
+        if ($Generated) { $expected = if ($i -eq 0) { '实际加速特性' } else { '' } }
+        if ($after[$i] -cne $expected) {
+            throw "Saved feature content differs at $($Sheet.Name)!I$($i + 1)."
+        }
+    }
 }
 
 function Make-Key {
@@ -271,6 +325,8 @@ $tuningSheet = $null
 $baselineCells = $null
 $tuningCells = $null
 $ownedExcelPid = 0
+$previousExcel = @(Get-Process EXCEL -ErrorAction SilentlyContinue | Select-Object -ExpandProperty Id)
+$ownedExcelProcess = $null
 $saved = $false
 $matched = 0
 $missing = 0
@@ -279,11 +335,20 @@ $missingKeys = New-Object System.Collections.Generic.List[string]
 
 try {
     $excel = New-Object -ComObject Excel.Application
-    $excel.Visible = $false
-    $excel.DisplayAlerts = $false
     [uint32]$excelProcessId = 0
     [void][E2ECompareExcelWindowProcess]::GetWindowThreadProcessId([IntPtr]$excel.Hwnd, [ref]$excelProcessId)
+    if ($excelProcessId -eq 0 -or $excelProcessId -in $previousExcel) { throw 'Could not establish a private Excel process.' }
+    $candidateProcess = Get-Process -Id $excelProcessId -ErrorAction Stop
+    if ($candidateProcess.ProcessName -ne 'EXCEL') {
+        $candidateProcess.Dispose()
+        throw 'Unexpected Excel automation process.'
+    }
+    # Keep the original process handle valid across shutdown and possible PID reuse.
+    [void]$candidateProcess.Handle
+    $ownedExcelProcess = $candidateProcess
     $ownedExcelPid = [int]$excelProcessId
+    $excel.Visible = $false
+    $excel.DisplayAlerts = $false
 
     $workbooks = $excel.Workbooks
     $workbook = $workbooks.Open($WorkbookPath, 0, $false)
@@ -301,6 +366,13 @@ try {
     $tuningLastRow = Get-LastUsedRow $tuningSheet
     if ($baselineLastRow -lt 2 -or $tuningLastRow -lt 2) { throw 'Both worksheets must contain data rows.' }
     if ((Get-UsedColumnCount $baselineSheet) -ne 22) { throw 'Baseline worksheet must end at column V before comparison columns are added.' }
+
+    $baselineFeatures = @(Get-FeatureColumn $baselineSheet $baselineLastRow)
+    $tuningFeatures = @(Get-FeatureColumn $tuningSheet $tuningLastRow)
+    if ($InitializeGeneratedFeatures) {
+        Initialize-GeneratedFeatures $baselineCells $baselineFeatures '开源加速特性' '无'
+        Initialize-GeneratedFeatures $tuningCells $tuningFeatures 'Wings-infer 加速特性' "KV稀疏,`n投机推理"
+    }
 
     $baselineE2EChecked = Validate-E2E $baselineCells $baselineLastRow 'baseline'
     $tuningE2EChecked = Validate-E2E $tuningCells $tuningLastRow 'tuning'
@@ -431,6 +503,9 @@ try {
     if ([string](Get-CellValue $tuningCells 1 23) -ne $BaselineHeader) { throw 'Saved W header is incorrect.' }
     if ([string](Get-CellValue $tuningCells 1 24) -ne $RatioHeader) { throw 'Saved X header is incorrect.' }
 
+    Assert-FeatureColumn $baselineSheet $baselineLastRow $baselineFeatures ([bool]$InitializeGeneratedFeatures)
+    Assert-FeatureColumn $tuningSheet $tuningLastRow $tuningFeatures ([bool]$InitializeGeneratedFeatures)
+
     $baselineLastRow = Get-LastUsedRow $baselineSheet
     $tuningLastRow = Get-LastUsedRow $tuningSheet
     $validationBaseMap = New-Object 'System.Collections.Generic.Dictionary[string,double]'
@@ -520,7 +595,7 @@ finally {
     Release-ComObject $worksheets
     Release-ComObject $workbook
     Release-ComObject $workbooks
-    if ($null -ne $excel) {
+    if ($null -ne $excel -and $ownedExcelPid -gt 0) {
         try { $excel.Quit() } catch {}
     }
     Release-ComObject $excel
@@ -529,16 +604,18 @@ finally {
     [GC]::Collect()
     [GC]::WaitForPendingFinalizers()
 
-    if ($ownedExcelPid -gt 0) {
-        Start-Sleep -Milliseconds 800
-        $ownedProcess = Get-Process -Id $ownedExcelPid -ErrorAction SilentlyContinue
-        if ($null -ne $ownedProcess) {
-            Stop-Process -Id $ownedExcelPid -Force
-            Wait-Process -Id $ownedExcelPid -ErrorAction SilentlyContinue
-            Write-Output ('CLEANED_OWN_EXCEL_PID=' + $ownedExcelPid)
+    if ($null -ne $ownedExcelProcess) {
+        try {
+            if ($ownedExcelProcess.WaitForExit(5000)) {
+                Write-Output ('OWN_EXCEL_EXITED=' + $ownedExcelPid)
+            }
+            else {
+                try { $ownedExcelProcess.Kill() }
+                catch { if (-not $ownedExcelProcess.HasExited) { throw } }
+                if (-not $ownedExcelProcess.WaitForExit(5000)) { throw 'Private Excel process did not exit.' }
+                Write-Output ('CLEANED_OWN_EXCEL_PID=' + $ownedExcelPid)
+            }
         }
-        else {
-            Write-Output ('OWN_EXCEL_EXITED=' + $ownedExcelPid)
-        }
+        finally { $ownedExcelProcess.Dispose() }
     }
 }

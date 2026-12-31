@@ -1,6 +1,6 @@
 ---
 name: build-technical-learning-loop
-description: "Analyze and refine learning questions for complex technical systems, papers, or source-code paths; preserve the original learning goal, field-level handoffs, and decision ownership across sequential angles; reduce broad asks to a minimal dependency-complete question chain; define current and deferred scope; answer in staged closed loops; and optionally create concise Markdown with tables and necessary Mermaid diagrams. Use when users ask whether their questions are reasonable, want to reduce learning cost, continue from one learning layer or paper to another, build a reusable study framework, answer only a specified phase, convert results into a compact guide, or extend the framework with later sources. Do not use for simple factual explanations, ordinary rewrites, or direct implementation tasks without learning-framework design."
+description: "分析并优化复杂技术系统、论文或源码路径的学习问题；跨阶段保留原始目标、字段接口和决策归属，将宽泛问题收敛为依赖完整的最小问题链，明确当前与后续范围，分阶段形成可验证的学习闭环，必要时生成含表格和 Mermaid 图的简明 Markdown 指南。适用于评估提问是否合理、降低学习成本、衔接学习阶段或论文、建立可复用学习框架，以及仅回答指定阶段的问题。不用于简单事实解释、普通润色或不涉及学习框架的直接实现。"
 ---
 
 # Build Technical Learning Loop

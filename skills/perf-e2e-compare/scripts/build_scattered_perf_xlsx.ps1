@@ -26,6 +26,8 @@ param(
 
     [string]$ManifestPath,
 
+    [string]$PresentationPath,
+
     [string]$WorkDirectory,
 
     [string]$BackupPath,
@@ -67,6 +69,9 @@ foreach ($sheetName in @($BaselineSheetName, $TuningSheetName)) {
 if (-not [string]::IsNullOrWhiteSpace($ManifestPath) -and -not (Test-Path -LiteralPath $ManifestPath)) {
     throw "Manifest does not exist: $ManifestPath"
 }
+if ($PresentationPath -and -not (Test-Path -LiteralPath $PresentationPath -PathType Leaf)) {
+    throw "Presentation JSON does not exist: $PresentationPath"
+}
 
 $resolvedOutputPath = [IO.Path]::GetFullPath($OutputPath)
 $outputExists = Test-Path -LiteralPath $resolvedOutputPath
@@ -105,6 +110,21 @@ $runName = 'run-' + (Get-Date -Format 'yyyyMMdd-HHmmss') + '-' + ([Guid]::NewGui
 $runDirectory = Join-Path ([IO.Path]::GetFullPath($WorkDirectory)) $runName
 $normalizedDirectory = Join-Path $runDirectory 'normalized'
 [void](New-Item -ItemType Directory -Path $normalizedDirectory)
+if ($PresentationPath) {
+    $presentationSnapshot = Join-Path $runDirectory 'presentation.json'
+    Copy-Item -LiteralPath $PresentationPath -Destination $presentationSnapshot
+    $presentationConfig = Get-Content -Raw -Encoding UTF8 -LiteralPath $presentationSnapshot | ConvertFrom-Json
+    foreach ($sheet in $presentationConfig.sheets) {
+        if ($sheet.sheet -cnotin @($BaselineSheetName, $TuningSheetName)) {
+            throw "Unknown comparison sheet in presentation JSON: $($sheet.sheet)"
+        }
+        foreach ($scene in $sheet.scenarios) {
+            if ($scene.PSObject.Properties['feature_text']) {
+                throw 'New Mode B reports require structured features with name, basis and source; feature_text is for existing reports.'
+            }
+        }
+    }
+}
 
 $normalizerArgs = @(
     '-X', 'utf8', $normalizer,
@@ -130,8 +150,10 @@ foreach ($normalizedArtifact in @($baselineCsv, $tuningCsv, $normalizationReport
 }
 
 $stagedWorkbook = Join-Path $runDirectory 'staged-performance-report.xlsx'
+$core = Get-Command pwsh.exe -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
+$excelShell = if ($core) { $core.Source } else { 'powershell.exe' }
 $excelBeforeGenerator = Get-ExcelProcessIds
-$generatorOutput = & powershell.exe -NoProfile -ExecutionPolicy Bypass -File $perfGenerator `
+$generatorOutput = & $excelShell -NoProfile -ExecutionPolicy Bypass -File $perfGenerator `
     -OutputPath $stagedWorkbook `
     -BaseCsv $baselineCsv `
     -TuningCsv $tuningCsv `
@@ -147,16 +169,28 @@ if ($generatorExit -ne 0 -or -not ($generatorOutput -match 'OK:')) {
 }
 if (-not (Test-Path -LiteralPath $stagedWorkbook)) { throw "Generated workbook is missing: $stagedWorkbook" }
 
-$e2eOutput = & powershell.exe -NoProfile -ExecutionPolicy Bypass -File $e2eUpdater `
+$e2eOutput = & $excelShell -NoProfile -ExecutionPolicy Bypass -File $e2eUpdater `
     -WorkbookPath $stagedWorkbook `
     -BaselineSheetName $BaselineSheetName `
     -TuningSheetName $TuningSheetName `
     -BaselineHeader $BaselineHeader `
-    -RatioHeader $RatioHeader 2>&1
+    -RatioHeader $RatioHeader -InitializeGeneratedFeatures 2>&1
 $e2eExit = $LASTEXITCODE
 $e2eOutput | Write-Output
 if ($e2eExit -ne 0 -or -not ($e2eOutput -match 'VALIDATION=PASS')) {
     throw "E2E comparison validation failed with exit code $e2eExit"
+}
+if ($PresentationPath) {
+    $presentedWorkbook = Join-Path $runDirectory 'presented-performance-report.xlsx'
+    $formatter = Join-Path $PSScriptRoot 'format_workbook_presentation.ps1'
+    $formatOutput = & $excelShell -NoProfile -ExecutionPolicy Bypass -File $formatter `
+        -WorkbookPath $stagedWorkbook -PresentationPath $presentationSnapshot -OutputPath $presentedWorkbook 2>&1
+    $formatExit = $LASTEXITCODE
+    $formatOutput | Write-Output
+    if ($formatExit -ne 0 -or -not ($formatOutput -match '^PRESENTATION_VALIDATION=PASS$')) {
+        throw "Comparison presentation validation failed with exit code $formatExit"
+    }
+    $stagedWorkbook = $presentedWorkbook
 }
 
 $outputParent = [IO.Path]::GetDirectoryName($resolvedOutputPath)
@@ -165,6 +199,8 @@ if (-not (Test-Path -LiteralPath $outputParent)) {
 }
 
 $publishedBackup = ''
+$lockPath = Join-Path $outputParent ('~$' + [IO.Path]::GetFileName($resolvedOutputPath))
+if (Test-Path -LiteralPath $lockPath) { throw "Output workbook is locked: $lockPath" }
 if ($outputExists) {
     if ([string]::IsNullOrWhiteSpace($BackupPath)) {
         $backupDirectory = Join-Path $env:TEMP 'codex-excel-backups'
@@ -179,11 +215,28 @@ if ($outputExists) {
 }
 
 $stagedHash = (Get-FileHash -LiteralPath $stagedWorkbook -Algorithm SHA256).Hash
-Copy-Item -LiteralPath $stagedWorkbook -Destination $resolvedOutputPath -Force
+$publishing = Join-Path $outputParent ('.perf-publish-' + [guid]::NewGuid().ToString('N') + '.xlsx')
+try {
+    [IO.File]::Copy($stagedWorkbook, $publishing, $false)
+    if ((Get-FileHash -LiteralPath $publishing -Algorithm SHA256).Hash -ne $stagedHash) {
+        throw 'Staged copy failed hash validation.'
+    }
+    if ($outputExists) {
+        if ((Get-FileHash -LiteralPath $resolvedOutputPath -Algorithm SHA256).Hash -ne
+            (Get-FileHash -LiteralPath $publishedBackup -Algorithm SHA256).Hash) {
+            throw 'Existing output changed after backup; refusing overwrite.'
+        }
+        # Use the overwrite-capable API only for an existing, backed up target.
+        [IO.File]::Replace($publishing, $resolvedOutputPath, [NullString]::Value)
+    } else {
+        [IO.File]::Move($publishing, $resolvedOutputPath)
+    }
+} finally {
+    if ([IO.File]::Exists($publishing)) { [IO.File]::Delete($publishing) }
+}
 $outputHash = (Get-FileHash -LiteralPath $resolvedOutputPath -Algorithm SHA256).Hash
 if ($stagedHash -ne $outputHash) { throw 'Published workbook hash differs from the validated staged workbook.' }
 
-$lockPath = Join-Path $outputParent ('~$' + [IO.Path]::GetFileName($resolvedOutputPath))
 if (Test-Path -LiteralPath $lockPath) { throw "Unexpected output lock file exists: $lockPath" }
 
 Write-Output ('NORMALIZATION_REPORT=' + $normalizationReport)

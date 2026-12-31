@@ -6,6 +6,11 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
+if ($PSVersionTable.PSEdition -eq 'Desktop' -and
+    ($core = Get-Command pwsh.exe -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1)) {
+    & (Join-Path $PSScriptRoot 'invoke_excel_core.ps1') -Executable $core.Source -ScriptPath $PSCommandPath -BoundParameters $PSBoundParameters
+    return
+}
 $metadataSheetName = '运行配置'
 $allowedStatuses = @('observed', 'candidate')
 $secretNamePattern = '(?i)(^|[_.-])(password|passwd|pwd|secret|credential|credentials|token|bearer|api[_-]?key|access[_-]?token|auth[_-]?token|hf[_-]?token|private[_-]?key)([_.-]|$)'

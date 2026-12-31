@@ -1,8 +1,10 @@
 ---
 name: frontend-design
-description: Guidance for distinctive, intentional visual design when building new UI or reshaping an existing one. Helps with aesthetic direction, typography, and making choices that don't read as templated defaults.
+description: "为新建或改造的前端界面提供有辨识度的视觉设计指导，统筹审美方向、字体排版和整体风格，使设计体现明确选择，避免套用雷同的默认模板。"
 license: Complete terms in LICENSE.txt
 ---
+
+<!-- Collection change: localized the skill description into Chinese. -->
 
 # Frontend Design
 

@@ -1,0 +1,4 @@
+interface:
+  display_name: "HTML 汇报页 + 配套 PPT"
+  short_description: "把数据和结论做成离线多页 HTML 汇报与同版式可编辑 PPT，含模板、格式化与双端校验"
+  default_prompt: "使用 $html-ppt-report 根据这份数据/结论制作多页 HTML 汇报和配套可编辑 PPT，套用模板并完成校验。"

@@ -1,5 +1,5 @@
 interface:
   display_name: "Grill with Docs"
-  short_description: "Grill a design and write its docs"
+  short_description: "通过追问完善方案设计，并同步整理架构决策记录和项目术语表"
 policy:
   allow_implicit_invocation: false

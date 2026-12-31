@@ -1,0 +1,23 @@
+{
+  "stage": "performance",
+  "summary": "已归档短请求对照，长请求结果及重复运行证据待补。",
+  "next_action": "在已授权环境运行同条件长请求对照。",
+  "evidence": [
+    {
+      "id": "short",
+      "result": "pass",
+      "summary": "已观察到短请求同条件对照结果，见原始回执。",
+      "reference": "本地回执相对路径或证据编号"
+    },
+    {
+      "id": "long",
+      "result": "pending",
+      "summary": "长请求尚未完成。"
+    },
+    {
+      "id": "repeatability",
+      "result": "pending",
+      "summary": "重复运行尚未完成。"
+    }
+  ]
+}

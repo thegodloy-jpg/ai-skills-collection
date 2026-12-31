@@ -1,0 +1,4 @@
+interface:
+  display_name: "长任务任务卡"
+  short_description: "为长任务明确验收条件、同步最新指令，并校验实验启动与阶段切换"
+  default_prompt: "使用 $long-task-control 为这项长任务建立可验收的任务卡，并维护检查点。"

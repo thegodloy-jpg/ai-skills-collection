@@ -1,6 +1,6 @@
 ---
 name: personal-kb-summarizer
-description: Convert a Codex or ChatGPT conversation event stream into a compact, structured, provenance-preserving SummaryResult JSON object for a local personal knowledge base. Use when summarizing, incrementally updating, classifying, indexing, or archiving a conversation, and when a downstream program needs deterministic fields for decisions, actions, questions, claims, topics, value, lifecycle state, and source-turn traceability.
+description: "将 Codex 或 ChatGPT 对话事件流整理为紧凑、结构化且可追溯的 SummaryResult JSON，用于本地个人知识库。适用于总结、增量更新、分类、索引或归档对话，并需要为决策、行动项、问题、结论、主题、价值、生命周期状态和来源轮次提供确定字段的场景。"
 ---
 
 # Personal KB Summarizer

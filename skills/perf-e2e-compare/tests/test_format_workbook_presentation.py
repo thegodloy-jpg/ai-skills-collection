@@ -173,6 +173,11 @@ class FormatWorkbookPresentationTests(unittest.TestCase):
     def test_single_run_preserves_metrics_and_formats_explicit_metadata(self):
         src, dst, meta = self.base / "single.xlsx", self.base / "single-out.xlsx", self.base / "single.json"
         make_fixture(src, dual=False)
+        # Current single-run deliverables end at U (QPS). Legacy dual fixtures retain V.
+        fixture = load_workbook(io.BytesIO(src.read_bytes()))
+        fixture["单组实测"].delete_cols(22)
+        fixture.save(src)
+        fixture.close()
         source_hash = sha256(src)
         software = "OS:SyntheticOS\n推理引擎:example\n测试执行命令:\nrun --example 'a b'"
         parallel = "DP1 / TP4 / PP4"
@@ -180,6 +185,12 @@ class FormatWorkbookPresentationTests(unittest.TestCase):
                                 "parallelism_text": parallel, "software_column_width": 45,
                                 "data_row_height": 28,
                                 "scenarios": [scenario(SCENE1), scenario(SCENE2, rename=True)]}]}
+        first = manifest["sheets"][0]["scenarios"][0]
+        first.pop("feature_text")
+        first["features"] = [
+            {"name": "SmartDecoding", "basis": "user", "source": "明确的展示名"},
+            {"name": "SmartKVSparse", "basis": "runtime", "source": "本次稀疏配置"},
+        ]
         p = launch(src, dst, manifest, meta)
         self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
         self.assertIn("PRESENTATION_VALIDATION=PASS", p.stdout)
@@ -188,6 +199,7 @@ class FormatWorkbookPresentationTests(unittest.TestCase):
         after = load_workbook(io.BytesIO(dst.read_bytes()), data_only=False)
         self.assertEqual(before.sheetnames, after.sheetnames)
         x, y = before["单组实测"], after["单组实测"]
+        self.assertEqual((x.max_column, y.max_column), (21, 21))
         self.assertEqual(set(map(str, x.merged_cells.ranges)), set(map(str, y.merged_cells.ranges)))
         self.assertEqual(y["E2"].value, software)
         self.assertEqual(y["F2"].value, parallel)
@@ -197,9 +209,9 @@ class FormatWorkbookPresentationTests(unittest.TestCase):
         self.assertEqual(y["G4"].value, SCENE2_NEW)
         self.assertEqual(y["H2"].value, "TPOT≈50~60ms\nTTFT≈5~8秒")
         self.assertEqual(y["H4"].value, "TPOT≤120ms\nTTFT≤30秒")
-        self.assertEqual((y["I2"].value, y["I4"].value), ("SmartDecoding", "SmartDecoding"))
+        self.assertEqual((y["I2"].value, y["I4"].value), ("SmartDecoding+SmartKVSparse", "SmartDecoding"))
         for row in range(2, 6):
-            for col in range(10, 23):
+            for col in range(10, 22):
                 self.assertEqual(y.cell(row, col).value, x.cell(row, col).value, (row, col))
             self.assertAlmostEqual(y.cell(row, 19).value * y.cell(row, 10).value, y.cell(row, 20).value)
         # Dialogue C4 is highest compliant, 1M C1 is highest compliant.

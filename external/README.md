@@ -1,6 +1,6 @@
 # 上游、插件与产品内置技能安装索引
 
-这里记录主清单中未打包源码的 **22 项技能**：20 项来自产品插件、产品内置的 `review-agent`，以及许可限制再分发的本地 `pptx` 快照。本页只包含用途和公开安装指引，不包含这些受限技能的原始正文、连接器或运行时。
+主清单中有 **49 项技能仅提供索引**，包括 45 项插件技能、3 项产品内置技能和 1 项本地 `pptx` 快照。本页提供用途和安装入口。原始文件、连接器、认证信息和产品运行时均未打包。
 
 ## 安装入口
 
@@ -34,14 +34,45 @@
 | `plugin-management:plugin-management` | 管理插件连接与权限 | Plugin Management |
 | `review-agent` | 对代码变更进行只读审查 | 宿主产品提供时使用；未核实单独公开安装入口 |
 | `pptx` | 创建、编辑和检查 PowerPoint 文件 | 查看 [Anthropic 的公开上游目录](https://github.com/anthropics/skills/tree/main/skills/pptx)，按目标版本及其许可安装 |
+| `create-statusline` | 为 Codex CLI 配置终端状态栏 | 宿主产品提供时使用 |
+| `match-settings-to-the-task` | 按任务要求调整 Codex 设置 | 宿主产品提供时使用 |
+| `audiogen:generate-audio` | 生成音效、配乐、环境声和语音 | Sound |
+| `openai-templates:artifact-template-analytics-dashboard` | 分析仪表板模板 | Default templates |
+| `openai-templates:artifact-template-business-review` | 业务复盘模板 | Default templates |
+| `openai-templates:artifact-template-design-report` | 设计报告模板 | Default templates |
+| `openai-templates:artifact-template-experiment-analysis` | 实验分析模板 | Default templates |
+| `openai-templates:artifact-template-financial-budget` | 财务预算模板 | Default templates |
+| `openai-templates:artifact-template-investment-committee-memo` | 投资委员会备忘录模板 | Default templates |
+| `openai-templates:artifact-template-legal-memorandum` | 法律备忘录模板 | Default templates |
+| `openai-templates:artifact-template-market-trends-report` | 市场趋势报告模板 | Default templates |
+| `openai-templates:artifact-template-minimal-letterhead` | 简约信笺模板 | Default templates |
+| `openai-templates:artifact-template-operating-calendar` | 运营日历模板 | Default templates |
+| `openai-templates:artifact-template-operating-review` | 运营复盘模板 | Default templates |
+| `openai-templates:artifact-template-project-kickoff` | 项目启动模板 | Default templates |
+| `openai-templates:artifact-template-project-tracker` | 项目跟踪模板 | Default templates |
+| `openai-templates:artifact-template-sales-pipeline` | 销售管道模板 | Default templates |
+| `openai-templates:artifact-template-simple-dark-mode` | 简约深色演示模板 | Default templates |
+| `openai-templates:artifact-template-simple-light-mode` | 简约浅色演示模板 | Default templates |
+| `openai-templates:artifact-template-strategy-memorandum` | 战略备忘录模板 | Default templates |
+| `openai-templates:artifact-template-system-design` | 系统设计模板 | Default templates |
+| `openai-templates:artifact-template-team-alignment` | 团队对齐模板 | Default templates |
+| `openai-templates:artifact-template-three-statement-forecast` | 三表财务预测模板 | Default templates |
+| `pages:page-comments` | 在页面评论线程中处理请求与回复 | Pages |
+| `sites:sites-remix` | 基于已有网站创建可独立编辑的新站点 | Sites |
+| `video-tool:video-understanding` | 按时间点理解视频画面和语音 | Video Understanding |
+| `visualize:visualize` | 制作交互式图表与可视化工具 | Visualize |
+
+### 版本与可用性
+
+2027-01-01 的本地快照包含 39 项插件技能，其中 20 项是 Default templates 的模板入口。安装缓存中的条目不保证在所有客户端可见。Spreadsheets 的两项技能及 Documents、PDF、Presentations、Template Creator 共 6 项沿用历史索引和版本，当前快照没有这些目录。
 
 ## 为什么仅提供索引
 
-- Pages、Work Pets、Sites、Template Creator、Plugin Management 的元数据明确标为 Proprietary。
+- Pages、Work Pets、Sites、Template Creator、Plugin Management、Sound、Video Understanding、Visualize 和 Default templates 的插件元数据标为 Proprietary。
 - Documents 的技能许可证明确限制复制和向第三方分发，因此没有复制其缓存。
-- Google Drive 的插件元数据标为 MIT，但当前安装快照与公开版本不同，也没有取得相应许可正文；同时它依赖账户连接器。这里保留官方入口与该区别，未把其当前缓存作为可独立使用的开源包发布。
+- Google Drive 的插件元数据标为 MIT。清单保留官方安装入口，未把本地连接器缓存作为独立软件包发布。
 - PDF、Presentations、Spreadsheets 当前快照的许可正文未核实，部分功能还依赖产品提供的运行时。
-- `review-agent` 当前安装目录没有独立再分发许可。
+- `review-agent`、`create-statusline` 和 `match-settings-to-the-task` 的安装目录中没有找到单独的再分发许可。
 - 本地 `pptx/LICENSE.txt` 明确限制复制、衍生及向第三方分发；当前公开上游的许可与本地快照不能直接等同，因此本合集只索引安装来源，不复制本地文件。
 
 这些判断针对本次清单对应的安装快照，不替代各项目以后公布的授权。完整版本和来源元数据见 [catalog.json](../catalog.json)。

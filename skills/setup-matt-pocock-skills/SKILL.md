@@ -1,6 +1,6 @@
 ---
 name: setup-matt-pocock-skills
-description: "Configure this repo for the engineering skills: set up its issue tracker, triage label vocabulary, and domain doc layout. Run once before first use of the other engineering skills."
+description: "为当前代码仓库配置工程技能工作流，包括问题跟踪工具、分诊标签词汇和领域文档布局。首次使用这组工程技能前运行一次。"
 disable-model-invocation: true
 ---
 

@@ -188,6 +188,8 @@ def detect_csv_encoding(path: Path) -> tuple[str, str]:
 
 def read_csv_rows(path: Path) -> tuple[list[list[Any]], dict[str, Any]]:
     text, encoding = detect_csv_encoding(path)
+    if not text.strip():
+        return [], {"encoding": encoding, "delimiter": ","}
     sample = text[:8192]
     try:
         dialect = csv.Sniffer().sniff(sample, delimiters=",\t;")

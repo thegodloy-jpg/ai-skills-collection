@@ -1,0 +1,3 @@
+interface:
+  display_name: "find-skills"
+  short_description: "按任务需求搜索和筛选可安装的 Skill，并协助发现及安装所需技能"

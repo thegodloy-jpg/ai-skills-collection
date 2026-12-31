@@ -1,0 +1,3 @@
+interface:
+  display_name: "agent-browser"
+  short_description: "自动操作网页与 Electron 应用，支持点击、表单、截图和数据提取"
