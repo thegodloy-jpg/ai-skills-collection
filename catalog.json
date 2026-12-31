@@ -2,6 +2,18 @@
   "schema_version": 1,
   "snapshot_date": "2027-01-01",
   "repository": "https://github.com/thegodloy-jpg/ai-skills-collection",
+  "categories": {
+    "inference": "推理部署与性能优化",
+    "engineering": "软件工程与代码审查",
+    "workflow": "长任务与协作",
+    "documents": "文档与汇报",
+    "browser": "浏览器与自动化",
+    "knowledge": "学习与知识管理",
+    "general": "通用辅助",
+    "tools": "技能与工具管理",
+    "collaboration": "在线协作",
+    "templates": "产品模板"
+  },
   "skills": [
     {
       "id": "agent-browser",
@@ -9,6 +21,13 @@
       "scope": "user",
       "distribution": "bundled",
       "description": "浏览器自动化、网页操作与测试",
+      "category": "browser",
+      "tags": [
+        "网页",
+        "浏览器测试",
+        "截图",
+        "自动化"
+      ],
       "path": "skills/agent-browser",
       "license": "Apache-2.0",
       "source": {
@@ -37,6 +56,12 @@
       "scope": "user",
       "distribution": "bundled",
       "description": "设计技术学习问题链与学习框架",
+      "category": "knowledge",
+      "tags": [
+        "学习计划",
+        "源码",
+        "论文"
+      ],
       "path": "skills/build-technical-learning-loop",
       "license": "MIT",
       "source": {
@@ -72,6 +97,11 @@
       "scope": "user",
       "distribution": "bundled",
       "description": "按指定精简程度压缩答复，保留技术信息和必要说明",
+      "category": "general",
+      "tags": [
+        "精简回复",
+        "表达风格"
+      ],
       "path": "skills/caveman",
       "license": "Apache-2.0",
       "source": {
@@ -103,6 +133,12 @@
       "scope": "user",
       "distribution": "bundled",
       "description": "将对话上下文归档为结构化 Markdown",
+      "category": "knowledge",
+      "tags": [
+        "会话",
+        "归档",
+        "Markdown"
+      ],
       "path": "skills/chat-context-archiver",
       "license": "MIT",
       "source": {
@@ -136,6 +172,12 @@
       "scope": "user",
       "distribution": "bundled",
       "description": "模块接口与代码结构设计",
+      "category": "engineering",
+      "tags": [
+        "架构",
+        "模块设计",
+        "接口"
+      ],
       "path": "skills/codebase-design",
       "license": "MIT",
       "source": {
@@ -169,6 +211,12 @@
       "scope": "user",
       "distribution": "bundled",
       "description": "将外部模型 API 接入 Claude Code",
+      "category": "tools",
+      "tags": [
+        "Claude",
+        "API",
+        "模型配置"
+      ],
       "path": "skills/connect-claude-code-api",
       "license": "MIT",
       "source": {
@@ -202,6 +250,13 @@
       "scope": "user",
       "distribution": "bundled",
       "description": "管理模型与硬件场景身份、实验和证据目录",
+      "category": "inference",
+      "tags": [
+        "DAY0",
+        "实验管理",
+        "模型",
+        "硬件"
+      ],
       "path": "skills/day0-workspace",
       "license": "MIT",
       "source": {
@@ -238,6 +293,12 @@
       "scope": "user",
       "distribution": "bundled",
       "description": "领域建模、术语表与架构决策记录",
+      "category": "engineering",
+      "tags": [
+        "DDD",
+        "ADR",
+        "术语"
+      ],
       "path": "skills/domain-modeling",
       "license": "MIT",
       "source": {
@@ -271,6 +332,12 @@
       "scope": "user",
       "distribution": "bundled",
       "description": "创建、编辑与导出 Draw.io 图示",
+      "category": "documents",
+      "tags": [
+        "draw.io",
+        "流程图",
+        "架构图"
+      ],
       "path": "skills/drawio",
       "license": "Apache-2.0",
       "source": {
@@ -298,6 +365,12 @@
       "scope": "user",
       "distribution": "bundled",
       "description": "搜索和安装技能",
+      "category": "tools",
+      "tags": [
+        "搜索",
+        "skill",
+        "安装"
+      ],
       "path": "skills/find-skills",
       "license": "MIT",
       "source": {
@@ -327,6 +400,12 @@
       "scope": "user",
       "distribution": "bundled",
       "description": "前端界面与视觉设计",
+      "category": "engineering",
+      "tags": [
+        "UI",
+        "前端设计",
+        "网页"
+      ],
       "path": "skills/frontend-design",
       "license": "Apache-2.0",
       "source": {
@@ -356,6 +435,12 @@
       "scope": "user",
       "distribution": "bundled",
       "description": "通过追问澄清需求和方案",
+      "category": "engineering",
+      "tags": [
+        "需求分析",
+        "访谈",
+        "方案评审"
+      ],
       "path": "skills/grill-me",
       "license": "MIT",
       "source": {
@@ -387,6 +472,12 @@
       "scope": "user",
       "distribution": "bundled",
       "description": "追问方案，同时生成设计文档",
+      "category": "engineering",
+      "tags": [
+        "需求分析",
+        "ADR",
+        "设计文档"
+      ],
       "path": "skills/grill-with-docs",
       "license": "MIT",
       "source": {
@@ -419,6 +510,12 @@
       "scope": "user",
       "distribution": "bundled",
       "description": "对计划和想法进行深入追问",
+      "category": "engineering",
+      "tags": [
+        "需求分析",
+        "方案评审",
+        "追问"
+      ],
       "path": "skills/grilling",
       "license": "MIT",
       "source": {
@@ -448,6 +545,12 @@
       "scope": "user",
       "distribution": "bundled",
       "description": "生成供下一会话或其他代理接手的文档",
+      "category": "workflow",
+      "tags": [
+        "交接",
+        "会话",
+        "任务摘要"
+      ],
       "path": "skills/handoff",
       "license": "MIT",
       "source": {
@@ -477,6 +580,14 @@
       "scope": "user",
       "distribution": "bundled",
       "description": "制作离线 HTML 汇报页和同版式可编辑 PPT，校验内容与版式",
+      "category": "documents",
+      "tags": [
+        "PPT",
+        "PPTX",
+        "HTML",
+        "汇报",
+        "模板"
+      ],
       "path": "skills/html-ppt-report",
       "license": "MIT",
       "source": {
@@ -523,6 +634,12 @@
       "scope": "user",
       "distribution": "bundled",
       "description": "润色中文，减少 AI 痕迹与翻译腔",
+      "category": "general",
+      "tags": [
+        "写作",
+        "中文润色",
+        "去AI味"
+      ],
       "path": "skills/humanizer-zh",
       "license": "MIT",
       "source": {
@@ -591,6 +708,12 @@
       "scope": "user",
       "distribution": "bundled",
       "description": "推理镜像命名、打包、归档与交付",
+      "category": "inference",
+      "tags": [
+        "Docker",
+        "镜像发布",
+        "推理部署"
+      ],
       "path": "skills/image-release",
       "license": "MIT",
       "source": {
@@ -625,6 +748,12 @@
       "scope": "system",
       "distribution": "bundled",
       "description": "生成和编辑图片",
+      "category": "general",
+      "tags": [
+        "图片",
+        "生成",
+        "编辑"
+      ],
       "path": "skills/imagegen",
       "license": "Apache-2.0",
       "source": {
@@ -671,6 +800,12 @@
       "scope": "user",
       "distribution": "bundled",
       "description": "检查架构并提出改进机会",
+      "category": "engineering",
+      "tags": [
+        "重构",
+        "架构评审",
+        "代码质量"
+      ],
       "path": "skills/improve-codebase-architecture",
       "license": "MIT",
       "source": {
@@ -706,6 +841,13 @@
       "scope": "user",
       "distribution": "bundled",
       "description": "固定负载、单变量 A/B 推理性能矩阵",
+      "category": "inference",
+      "tags": [
+        "benchmark",
+        "性能压测",
+        "vLLM",
+        "A/B测试"
+      ],
       "path": "skills/inference-benchmark-matrix",
       "license": "MIT",
       "source": {
@@ -748,6 +890,13 @@
       "scope": "user",
       "distribution": "bundled",
       "description": "推理故障的根因分析与证据链整理",
+      "category": "inference",
+      "tags": [
+        "DAY0",
+        "故障排查",
+        "RCA",
+        "日志"
+      ],
       "path": "skills/inference-root-cause",
       "license": "MIT",
       "source": {
@@ -788,6 +937,11 @@
       "scope": "user",
       "distribution": "bundled",
       "description": "基于高性价比人生指南辅助决策",
+      "category": "general",
+      "tags": [
+        "生活",
+        "决策"
+      ],
       "path": "skills/life-decision-guide",
       "license": "MIT",
       "source": {
@@ -820,6 +974,13 @@
       "scope": "user",
       "distribution": "bundled",
       "description": "维护长任务的目标、约束、检查点和验收条件",
+      "category": "workflow",
+      "tags": [
+        "任务卡",
+        "检查点",
+        "验收",
+        "续跑"
+      ],
       "path": "skills/long-task-control",
       "license": "MIT",
       "source": {
@@ -858,6 +1019,13 @@
       "scope": "user",
       "distribution": "bundled",
       "description": "独立复核长任务的方向、证据与阶段验收",
+      "category": "workflow",
+      "tags": [
+        "审查",
+        "巡检",
+        "Claude",
+        "DeepSeek"
+      ],
       "path": "skills/long-task-review",
       "license": "MIT",
       "source": {
@@ -900,6 +1068,13 @@
       "scope": "user",
       "distribution": "bundled",
       "description": "用 Ocra 在隔离副本中审查代码、方案和技术结论",
+      "category": "engineering",
+      "tags": [
+        "Ocra",
+        "代码评审",
+        "技术方案",
+        "证据核查"
+      ],
       "path": "skills/ocra-review",
       "license": "MIT",
       "source": {
@@ -943,6 +1118,13 @@
       "scope": "system",
       "distribution": "bundled",
       "description": "查询 Codex 和 ChatGPT Work 用法，辅助首次 API 接入和模型迁移",
+      "category": "tools",
+      "tags": [
+        "OpenAI",
+        "Codex",
+        "API",
+        "模型迁移"
+      ],
       "path": "skills/openai-docs",
       "license": "Apache-2.0",
       "source": {
@@ -999,6 +1181,14 @@
       "scope": "user",
       "distribution": "bundled",
       "description": "从原生 benchmark CSV 生成性能 Excel",
+      "category": "inference",
+      "tags": [
+        "benchmark",
+        "Excel",
+        "CSV",
+        "性能报表",
+        "吞吐"
+      ],
       "path": "skills/perf-benchmark",
       "license": "MIT",
       "source": {
@@ -1033,6 +1223,15 @@
       "scope": "user",
       "distribution": "bundled",
       "description": "单组性能报表、分散数据归一化与同并发 E2E 吞吐对比",
+      "category": "inference",
+      "tags": [
+        "benchmark",
+        "Excel",
+        "CSV",
+        "E2E",
+        "SLA",
+        "吞吐"
+      ],
       "path": "skills/perf-e2e-compare",
       "license": "MIT",
       "source": {
@@ -1098,6 +1297,12 @@
       "scope": "user",
       "distribution": "bundled",
       "description": "将对话整理为知识库结构化摘要",
+      "category": "knowledge",
+      "tags": [
+        "知识库",
+        "摘要",
+        "JSON"
+      ],
       "path": "skills/personal-kb-summarizer",
       "license": "MIT",
       "source": {
@@ -1129,6 +1334,13 @@
       "scope": "user",
       "distribution": "bundled",
       "description": "通过 Playwright 自动操作浏览器",
+      "category": "browser",
+      "tags": [
+        "网页",
+        "E2E",
+        "浏览器测试",
+        "截图"
+      ],
       "path": "skills/playwright",
       "license": "Apache-2.0",
       "source": {
@@ -1171,6 +1383,12 @@
       "scope": "user",
       "distribution": "bundled",
       "description": "演示内容的结构、表达与设计评估",
+      "category": "documents",
+      "tags": [
+        "PPT",
+        "演示设计",
+        "幻灯片"
+      ],
       "path": "skills/presentation-design",
       "license": "MIT",
       "source": {
@@ -1198,6 +1416,11 @@
       "scope": "user",
       "distribution": "bundled",
       "description": "配置项目的工程技能工作流",
+      "category": "tools",
+      "tags": [
+        "工程配置",
+        "工作流"
+      ],
       "path": "skills/setup-matt-pocock-skills",
       "license": "MIT",
       "source": {
@@ -1237,6 +1460,12 @@
       "scope": "system",
       "distribution": "bundled",
       "description": "创建和维护技能",
+      "category": "tools",
+      "tags": [
+        "创建",
+        "skill",
+        "开发"
+      ],
       "path": "skills/skill-creator",
       "license": "Apache-2.0",
       "source": {
@@ -1277,6 +1506,12 @@
       "scope": "system",
       "distribution": "bundled",
       "description": "从 GitHub 安装技能",
+      "category": "tools",
+      "tags": [
+        "安装",
+        "skill",
+        "GitHub"
+      ],
       "path": "skills/skill-installer",
       "license": "Apache-2.0",
       "source": {
@@ -1315,6 +1550,12 @@
       "scope": "user",
       "distribution": "bundled",
       "description": "测试驱动开发",
+      "category": "engineering",
+      "tags": [
+        "单元测试",
+        "测试驱动",
+        "重构"
+      ],
       "path": "skills/tdd",
       "license": "MIT",
       "source": {
@@ -1350,6 +1591,13 @@
       "scope": "user",
       "distribution": "bundled",
       "description": "完善 Markdown 技术文档与问题分析报告，按需转 Word 并检查排版",
+      "category": "documents",
+      "tags": [
+        "Word",
+        "DOCX",
+        "Markdown",
+        "技术报告"
+      ],
       "path": "skills/technical-doc-workflow",
       "license": "MIT",
       "source": {
@@ -1391,6 +1639,13 @@
       "scope": "user",
       "distribution": "bundled",
       "description": "整理、分类和核实 Issue 与 PR",
+      "category": "engineering",
+      "tags": [
+        "GitHub",
+        "Issue",
+        "PR",
+        "缺陷分诊"
+      ],
       "path": "skills/triage",
       "license": "MIT",
       "source": {
@@ -1427,6 +1682,11 @@
       "scope": "plugin",
       "distribution": "official-install",
       "description": "创建和编辑 Google Docs",
+      "category": "collaboration",
+      "tags": [
+        "Google",
+        "在线文档"
+      ],
       "path": null,
       "license": "MIT (manifest)",
       "source": {
@@ -1444,6 +1704,11 @@
       "scope": "plugin",
       "distribution": "official-install",
       "description": "查找和管理云端文件",
+      "category": "collaboration",
+      "tags": [
+        "Google",
+        "云盘"
+      ],
       "path": null,
       "license": "MIT (manifest)",
       "source": {
@@ -1461,6 +1726,11 @@
       "scope": "plugin",
       "distribution": "official-install",
       "description": "处理云端文件评论",
+      "category": "collaboration",
+      "tags": [
+        "Google",
+        "文件评论"
+      ],
       "path": null,
       "license": "MIT (manifest)",
       "source": {
@@ -1478,6 +1748,11 @@
       "scope": "plugin",
       "distribution": "official-install",
       "description": "编辑 Google Sheets",
+      "category": "collaboration",
+      "tags": [
+        "Google",
+        "电子表格"
+      ],
       "path": null,
       "license": "MIT (manifest)",
       "source": {
@@ -1495,6 +1770,12 @@
       "scope": "plugin",
       "distribution": "official-install",
       "description": "编辑 Google Slides",
+      "category": "collaboration",
+      "tags": [
+        "Google",
+        "幻灯片",
+        "PPT"
+      ],
       "path": null,
       "license": "MIT (manifest)",
       "source": {
@@ -1512,6 +1793,11 @@
       "scope": "plugin",
       "distribution": "official-install",
       "description": "维护页面内容",
+      "category": "collaboration",
+      "tags": [
+        "Pages",
+        "页面维护"
+      ],
       "path": null,
       "license": "Proprietary",
       "source": {
@@ -1529,6 +1815,11 @@
       "scope": "plugin",
       "distribution": "official-install",
       "description": "管理页面定时任务",
+      "category": "collaboration",
+      "tags": [
+        "Pages",
+        "定时任务"
+      ],
       "path": null,
       "license": "Proprietary",
       "source": {
@@ -1546,6 +1837,11 @@
       "scope": "plugin",
       "distribution": "official-install",
       "description": "组织页面结构",
+      "category": "collaboration",
+      "tags": [
+        "Pages",
+        "页面整理"
+      ],
       "path": null,
       "license": "Proprietary",
       "source": {
@@ -1563,6 +1859,11 @@
       "scope": "plugin",
       "distribution": "official-install",
       "description": "创建和编辑页面",
+      "category": "collaboration",
+      "tags": [
+        "Pages",
+        "在线文档"
+      ],
       "path": null,
       "license": "Proprietary",
       "source": {
@@ -1580,6 +1881,11 @@
       "scope": "plugin",
       "distribution": "official-install",
       "description": "创建工作宠物",
+      "category": "general",
+      "tags": [
+        "宠物",
+        "创建"
+      ],
       "path": null,
       "license": "Proprietary",
       "source": {
@@ -1597,6 +1903,11 @@
       "scope": "plugin",
       "distribution": "official-install",
       "description": "管理工作宠物",
+      "category": "general",
+      "tags": [
+        "宠物",
+        "管理"
+      ],
       "path": null,
       "license": "Proprietary",
       "source": {
@@ -1614,6 +1925,11 @@
       "scope": "plugin",
       "distribution": "official-install",
       "description": "更新工作宠物",
+      "category": "general",
+      "tags": [
+        "宠物",
+        "修改"
+      ],
       "path": null,
       "license": "Proprietary",
       "source": {
@@ -1631,6 +1947,12 @@
       "scope": "plugin",
       "distribution": "official-install",
       "description": "创建和编辑电子表格文件",
+      "category": "documents",
+      "tags": [
+        "Excel",
+        "XLSX",
+        "电子表格"
+      ],
       "path": null,
       "license": "Unverified",
       "source": {
@@ -1648,6 +1970,12 @@
       "scope": "plugin",
       "distribution": "official-install",
       "description": "控制已连接的 Excel 会话",
+      "category": "documents",
+      "tags": [
+        "Excel",
+        "工作簿",
+        "加载项"
+      ],
       "path": null,
       "license": "Unverified",
       "source": {
@@ -1665,6 +1993,12 @@
       "scope": "plugin",
       "distribution": "official-install",
       "description": "创建和编辑 Word 文档",
+      "category": "documents",
+      "tags": [
+        "Word",
+        "DOCX",
+        "文档"
+      ],
       "path": null,
       "license": "Restricted redistribution",
       "source": {
@@ -1682,6 +2016,11 @@
       "scope": "plugin",
       "distribution": "official-install",
       "description": "读取和生成 PDF",
+      "category": "documents",
+      "tags": [
+        "PDF",
+        "文档"
+      ],
       "path": null,
       "license": "Unverified",
       "source": {
@@ -1699,6 +2038,12 @@
       "scope": "plugin",
       "distribution": "official-install",
       "description": "创建和编辑演示文稿",
+      "category": "documents",
+      "tags": [
+        "演示",
+        "PPT",
+        "PPTX"
+      ],
       "path": null,
       "license": "Unverified",
       "source": {
@@ -1716,6 +2061,11 @@
       "scope": "plugin",
       "distribution": "official-install",
       "description": "构建和发布网站",
+      "category": "browser",
+      "tags": [
+        "网站",
+        "发布"
+      ],
       "path": null,
       "license": "Proprietary",
       "source": {
@@ -1733,6 +2083,11 @@
       "scope": "plugin",
       "distribution": "official-install",
       "description": "从参考资料创建可复用模板",
+      "category": "templates",
+      "tags": [
+        "模板",
+        "创建"
+      ],
       "path": null,
       "license": "Proprietary",
       "source": {
@@ -1750,6 +2105,11 @@
       "scope": "plugin",
       "distribution": "official-install",
       "description": "管理插件连接与权限",
+      "category": "tools",
+      "tags": [
+        "插件",
+        "权限"
+      ],
       "path": null,
       "license": "Proprietary",
       "source": {
@@ -1767,6 +2127,11 @@
       "scope": "system",
       "distribution": "official-install",
       "description": "对代码变更进行只读审查",
+      "category": "engineering",
+      "tags": [
+        "代码评审",
+        "变更审查"
+      ],
       "path": null,
       "license": "Unverified",
       "source": {
@@ -1782,6 +2147,12 @@
       "scope": "user",
       "distribution": "official-install",
       "description": "创建、编辑和检查 PowerPoint 文件；本地受限快照仅提供上游安装索引",
+      "category": "documents",
+      "tags": [
+        "PPT",
+        "PowerPoint",
+        "演示"
+      ],
       "path": null,
       "license": "Proprietary (installed snapshot)",
       "source": {
@@ -1800,6 +2171,12 @@
       "scope": "system",
       "distribution": "official-install",
       "description": "为 Codex CLI 配置终端状态栏",
+      "category": "tools",
+      "tags": [
+        "Codex",
+        "CLI",
+        "状态栏"
+      ],
       "path": null,
       "license": "Unverified",
       "source": {
@@ -1815,6 +2192,11 @@
       "scope": "system",
       "distribution": "official-install",
       "description": "按任务要求调整 Codex 设置",
+      "category": "tools",
+      "tags": [
+        "Codex",
+        "设置"
+      ],
       "path": null,
       "license": "Unverified",
       "source": {
@@ -1830,6 +2212,12 @@
       "scope": "plugin",
       "distribution": "official-install",
       "description": "生成音效、配乐、环境声和语音",
+      "category": "general",
+      "tags": [
+        "音频",
+        "语音",
+        "音效"
+      ],
       "path": null,
       "license": "Proprietary",
       "source": {
@@ -1847,6 +2235,11 @@
       "scope": "plugin",
       "distribution": "official-install",
       "description": "分析仪表板模板",
+      "category": "templates",
+      "tags": [
+        "模板",
+        "分析仪表板"
+      ],
       "path": null,
       "license": "Proprietary",
       "source": {
@@ -1864,6 +2257,11 @@
       "scope": "plugin",
       "distribution": "official-install",
       "description": "业务复盘模板",
+      "category": "templates",
+      "tags": [
+        "模板",
+        "业务复盘"
+      ],
       "path": null,
       "license": "Proprietary",
       "source": {
@@ -1881,6 +2279,11 @@
       "scope": "plugin",
       "distribution": "official-install",
       "description": "设计报告模板",
+      "category": "templates",
+      "tags": [
+        "模板",
+        "设计报告"
+      ],
       "path": null,
       "license": "Proprietary",
       "source": {
@@ -1898,6 +2301,11 @@
       "scope": "plugin",
       "distribution": "official-install",
       "description": "实验分析模板",
+      "category": "templates",
+      "tags": [
+        "模板",
+        "实验分析"
+      ],
       "path": null,
       "license": "Proprietary",
       "source": {
@@ -1915,6 +2323,11 @@
       "scope": "plugin",
       "distribution": "official-install",
       "description": "财务预算模板",
+      "category": "templates",
+      "tags": [
+        "模板",
+        "财务预算"
+      ],
       "path": null,
       "license": "Proprietary",
       "source": {
@@ -1932,6 +2345,11 @@
       "scope": "plugin",
       "distribution": "official-install",
       "description": "投资委员会备忘录模板",
+      "category": "templates",
+      "tags": [
+        "模板",
+        "投资委员会备忘录"
+      ],
       "path": null,
       "license": "Proprietary",
       "source": {
@@ -1949,6 +2367,11 @@
       "scope": "plugin",
       "distribution": "official-install",
       "description": "法律备忘录模板",
+      "category": "templates",
+      "tags": [
+        "模板",
+        "法律备忘录"
+      ],
       "path": null,
       "license": "Proprietary",
       "source": {
@@ -1966,6 +2389,11 @@
       "scope": "plugin",
       "distribution": "official-install",
       "description": "市场趋势报告模板",
+      "category": "templates",
+      "tags": [
+        "模板",
+        "市场趋势报告"
+      ],
       "path": null,
       "license": "Proprietary",
       "source": {
@@ -1983,6 +2411,11 @@
       "scope": "plugin",
       "distribution": "official-install",
       "description": "简约信笺模板",
+      "category": "templates",
+      "tags": [
+        "模板",
+        "简约信笺"
+      ],
       "path": null,
       "license": "Proprietary",
       "source": {
@@ -2000,6 +2433,11 @@
       "scope": "plugin",
       "distribution": "official-install",
       "description": "运营日历模板",
+      "category": "templates",
+      "tags": [
+        "模板",
+        "运营日历"
+      ],
       "path": null,
       "license": "Proprietary",
       "source": {
@@ -2017,6 +2455,11 @@
       "scope": "plugin",
       "distribution": "official-install",
       "description": "运营复盘模板",
+      "category": "templates",
+      "tags": [
+        "模板",
+        "运营复盘"
+      ],
       "path": null,
       "license": "Proprietary",
       "source": {
@@ -2034,6 +2477,11 @@
       "scope": "plugin",
       "distribution": "official-install",
       "description": "项目启动模板",
+      "category": "templates",
+      "tags": [
+        "模板",
+        "项目启动"
+      ],
       "path": null,
       "license": "Proprietary",
       "source": {
@@ -2051,6 +2499,11 @@
       "scope": "plugin",
       "distribution": "official-install",
       "description": "项目跟踪模板",
+      "category": "templates",
+      "tags": [
+        "模板",
+        "项目跟踪"
+      ],
       "path": null,
       "license": "Proprietary",
       "source": {
@@ -2068,6 +2521,11 @@
       "scope": "plugin",
       "distribution": "official-install",
       "description": "销售管道模板",
+      "category": "templates",
+      "tags": [
+        "模板",
+        "销售管道"
+      ],
       "path": null,
       "license": "Proprietary",
       "source": {
@@ -2085,6 +2543,11 @@
       "scope": "plugin",
       "distribution": "official-install",
       "description": "简约深色演示模板",
+      "category": "templates",
+      "tags": [
+        "模板",
+        "简约深色演示"
+      ],
       "path": null,
       "license": "Proprietary",
       "source": {
@@ -2102,6 +2565,11 @@
       "scope": "plugin",
       "distribution": "official-install",
       "description": "简约浅色演示模板",
+      "category": "templates",
+      "tags": [
+        "模板",
+        "简约浅色演示"
+      ],
       "path": null,
       "license": "Proprietary",
       "source": {
@@ -2119,6 +2587,11 @@
       "scope": "plugin",
       "distribution": "official-install",
       "description": "战略备忘录模板",
+      "category": "templates",
+      "tags": [
+        "模板",
+        "战略备忘录"
+      ],
       "path": null,
       "license": "Proprietary",
       "source": {
@@ -2136,6 +2609,11 @@
       "scope": "plugin",
       "distribution": "official-install",
       "description": "系统设计模板",
+      "category": "templates",
+      "tags": [
+        "模板",
+        "系统设计"
+      ],
       "path": null,
       "license": "Proprietary",
       "source": {
@@ -2153,6 +2631,11 @@
       "scope": "plugin",
       "distribution": "official-install",
       "description": "团队对齐模板",
+      "category": "templates",
+      "tags": [
+        "模板",
+        "团队对齐"
+      ],
       "path": null,
       "license": "Proprietary",
       "source": {
@@ -2170,6 +2653,11 @@
       "scope": "plugin",
       "distribution": "official-install",
       "description": "三表财务预测模板",
+      "category": "templates",
+      "tags": [
+        "模板",
+        "三表财务预测"
+      ],
       "path": null,
       "license": "Proprietary",
       "source": {
@@ -2187,6 +2675,11 @@
       "scope": "plugin",
       "distribution": "official-install",
       "description": "在页面评论线程中处理请求与回复",
+      "category": "collaboration",
+      "tags": [
+        "Pages",
+        "页面评论"
+      ],
       "path": null,
       "license": "Proprietary",
       "source": {
@@ -2204,6 +2697,11 @@
       "scope": "plugin",
       "distribution": "official-install",
       "description": "基于已有网站创建可独立编辑的新站点",
+      "category": "browser",
+      "tags": [
+        "网站",
+        "复用"
+      ],
       "path": null,
       "license": "Proprietary",
       "source": {
@@ -2221,6 +2719,12 @@
       "scope": "plugin",
       "distribution": "official-install",
       "description": "按时间点理解视频画面和语音",
+      "category": "general",
+      "tags": [
+        "视频",
+        "理解",
+        "时间戳"
+      ],
       "path": null,
       "license": "Proprietary",
       "source": {
@@ -2238,6 +2742,11 @@
       "scope": "plugin",
       "distribution": "official-install",
       "description": "制作交互式图表与可视化工具",
+      "category": "documents",
+      "tags": [
+        "可视化",
+        "交互图表"
+      ],
       "path": null,
       "license": "Proprietary",
       "source": {

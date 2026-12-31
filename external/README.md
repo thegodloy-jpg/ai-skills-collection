@@ -1,17 +1,82 @@
-# 上游、插件与产品内置技能安装索引
+# 插件、内置技能与上游索引
 
-主清单中有 **49 项技能仅提供索引**，包括 45 项插件技能、3 项产品内置技能和 1 项本地 `pptx` 快照。本页提供用途和安装入口。原始文件、连接器、认证信息和产品运行时均未打包。
+[返回首页](../README.md) · [可安装技能目录](../docs/skills.md) · [安装指南](../docs/setup.md)
+
+本页的技能仅提供获取指引。`install.py --all` 不会复制它们。可用 `python install.py --search Excel` 同时搜索这里的条目和可安装技能。
 
 ## 安装入口
 
-在支持的 ChatGPT/Codex 产品中打开 Plugins 目录，搜索对应插件并按产品提示安装、连接账户。可参考[官方插件入门说明](https://developers.openai.com/plugins/quickstart)。Google Drive 另有[官方公开源码目录](https://github.com/openai/plugins/tree/main/plugins/google-drive)。
+在客户端提供的插件入口搜索表中的产品名，按提示安装并连接账户。可参考[插件入门说明](https://developers.openai.com/plugins/quickstart)。Google Drive 另有[公开源码目录](https://github.com/openai/plugins/tree/main/plugins/google-drive)。
 
-插件目录和可用能力依产品版本、账户及组织设置而定。如果当前产品没有提供某项能力，本合集没有独立安装它的命令。复制 Markdown 不会创建连接器、认证、Excel 会话或产品运行时；[官方技能与 MCP 边界说明](https://developers.openai.com/plugins/concepts/skills)对此有进一步解释。
+本合集没有为这些条目提供独立安装命令。使用前请按当前账户核对可用插件与所需权限。产品连接器、认证和运行时需另行准备。参见[技能与插件](https://developers.openai.com/plugins/concepts/skills)。
 
-## 完整清单
+使用 `spreadsheets:excel-live-control` 前，请按产品指引检查 Excel 加载项和会话连接。内置技能由宿主提供，具体可用性以当前账号为准。
 
-| Skill | 用途 | 安装的插件 / 产品能力 |
-|---|---|---|
+## 按任务查找
+
+<!-- catalog:start -->
+
+[软件工程与代码审查](#engineering) · [文档与汇报](#documents) · [浏览器与自动化](#browser) · [通用辅助](#general) · [技能与工具管理](#tools) · [在线协作](#collaboration) · [产品模板](#templates)
+
+<a name="engineering"></a>
+
+## 软件工程与代码审查（1）
+
+| 技能 ID | 用途 | 获取入口 |
+|:---|:---|:---|
+| `review-agent` | 对代码变更进行只读审查 | 宿主产品内置 |
+
+<a name="documents"></a>
+
+## 文档与汇报（7）
+
+| 技能 ID | 用途 | 获取入口 |
+|:---|:---|:---|
+| `documents:documents` | 创建和编辑 Word 文档 | Documents |
+| `pdf:pdf` | 读取和生成 PDF | PDF |
+| `pptx` | 创建、编辑和检查 PowerPoint 文件；本地受限快照仅提供上游安装索引 | [查看上游](https://github.com/anthropics/skills/tree/main/skills/pptx) |
+| `presentations:Presentations` | 创建和编辑演示文稿 | Presentations |
+| `spreadsheets:Spreadsheets` | 创建和编辑电子表格文件 | Spreadsheets |
+| `spreadsheets:excel-live-control` | 控制已连接的 Excel 会话 | Spreadsheets |
+| `visualize:visualize` | 制作交互式图表与可视化工具 | Visualize |
+
+<a name="browser"></a>
+
+## 浏览器与自动化（2）
+
+| 技能 ID | 用途 | 获取入口 |
+|:---|:---|:---|
+| `sites:sites` | 构建和发布网站 | Sites |
+| `sites:sites-remix` | 基于已有网站创建可独立编辑的新站点 | Sites |
+
+<a name="general"></a>
+
+## 通用辅助（5）
+
+| 技能 ID | 用途 | 获取入口 |
+|:---|:---|:---|
+| `audiogen:generate-audio` | 生成音效、配乐、环境声和语音 | Sound |
+| `video-tool:video-understanding` | 按时间点理解视频画面和语音 | Video Understanding |
+| `work-pets:create-pet` | 创建工作宠物 | Work Pets |
+| `work-pets:pets` | 管理工作宠物 | Work Pets |
+| `work-pets:update-pet` | 更新工作宠物 | Work Pets |
+
+<a name="tools"></a>
+
+## 技能与工具管理（3）
+
+| 技能 ID | 用途 | 获取入口 |
+|:---|:---|:---|
+| `create-statusline` | 为 Codex CLI 配置终端状态栏 | 宿主产品内置 |
+| `match-settings-to-the-task` | 按任务要求调整 Codex 设置 | 宿主产品内置 |
+| `plugin-management:plugin-management` | 管理插件连接与权限 | Plugin Management |
+
+<a name="collaboration"></a>
+
+## 在线协作（10）
+
+| 技能 ID | 用途 | 获取入口 |
+|:---|:---|:---|
 | `google-drive:google-docs` | 创建和编辑 Google Docs | Google Drive |
 | `google-drive:google-drive` | 查找和管理云端文件 | Google Drive |
 | `google-drive:google-drive-comments` | 处理云端文件评论 | Google Drive |
@@ -20,23 +85,15 @@
 | `pages:maintain-space` | 维护页面内容 | Pages |
 | `pages:manage-schedules` | 管理页面定时任务 | Pages |
 | `pages:organize-space` | 组织页面结构 | Pages |
+| `pages:page-comments` | 在页面评论线程中处理请求与回复 | Pages |
 | `pages:write-page` | 创建和编辑页面 | Pages |
-| `work-pets:create-pet` | 创建工作宠物 | Work Pets |
-| `work-pets:pets` | 管理工作宠物 | Work Pets |
-| `work-pets:update-pet` | 更新工作宠物 | Work Pets |
-| `spreadsheets:Spreadsheets` | 创建和编辑电子表格文件 | Spreadsheets |
-| `spreadsheets:excel-live-control` | 控制已连接的 Excel 会话 | Spreadsheets；需要 Excel 加载项和连接会话 |
-| `documents:documents` | 创建和编辑 Word 文档 | Documents |
-| `pdf:pdf` | 读取和生成 PDF | PDF |
-| `presentations:Presentations` | 创建和编辑演示文稿 | Presentations |
-| `sites:sites` | 构建和发布网站 | Sites |
-| `template-creator:template-creator` | 从参考资料创建可复用模板 | Template Creator |
-| `plugin-management:plugin-management` | 管理插件连接与权限 | Plugin Management |
-| `review-agent` | 对代码变更进行只读审查 | 宿主产品提供时使用；未核实单独公开安装入口 |
-| `pptx` | 创建、编辑和检查 PowerPoint 文件 | 查看 [Anthropic 的公开上游目录](https://github.com/anthropics/skills/tree/main/skills/pptx)，按目标版本及其许可安装 |
-| `create-statusline` | 为 Codex CLI 配置终端状态栏 | 宿主产品提供时使用 |
-| `match-settings-to-the-task` | 按任务要求调整 Codex 设置 | 宿主产品提供时使用 |
-| `audiogen:generate-audio` | 生成音效、配乐、环境声和语音 | Sound |
+
+<a name="templates"></a>
+
+## 产品模板（21）
+
+| 技能 ID | 用途 | 获取入口 |
+|:---|:---|:---|
 | `openai-templates:artifact-template-analytics-dashboard` | 分析仪表板模板 | Default templates |
 | `openai-templates:artifact-template-business-review` | 业务复盘模板 | Default templates |
 | `openai-templates:artifact-template-design-report` | 设计报告模板 | Default templates |
@@ -57,12 +114,11 @@
 | `openai-templates:artifact-template-system-design` | 系统设计模板 | Default templates |
 | `openai-templates:artifact-template-team-alignment` | 团队对齐模板 | Default templates |
 | `openai-templates:artifact-template-three-statement-forecast` | 三表财务预测模板 | Default templates |
-| `pages:page-comments` | 在页面评论线程中处理请求与回复 | Pages |
-| `sites:sites-remix` | 基于已有网站创建可独立编辑的新站点 | Sites |
-| `video-tool:video-understanding` | 按时间点理解视频画面和语音 | Video Understanding |
-| `visualize:visualize` | 制作交互式图表与可视化工具 | Visualize |
+| `template-creator:template-creator` | 从参考资料创建可复用模板 | Template Creator |
 
-### 版本与可用性
+<!-- catalog:end -->
+
+## 版本与可用性
 
 2027-01-01 的本地快照包含 39 项插件技能，其中 20 项是 Default templates 的模板入口。安装缓存中的条目不保证在所有客户端可见。Spreadsheets 的两项技能及 Documents、PDF、Presentations、Template Creator 共 6 项沿用历史索引和版本，当前快照没有这些目录。
 
@@ -75,6 +131,6 @@
 - `review-agent`、`create-statusline` 和 `match-settings-to-the-task` 的安装目录中没有找到单独的再分发许可。
 - 本地 `pptx/LICENSE.txt` 明确限制复制、衍生及向第三方分发；当前公开上游的许可与本地快照不能直接等同，因此本合集只索引安装来源，不复制本地文件。
 
-这些判断针对本次清单对应的安装快照，不替代各项目以后公布的授权。完整版本和来源元数据见 [catalog.json](../catalog.json)。
+这些说明仅适用于清单对应的安装快照。已记录的版本与来源见 [catalog.json](../catalog.json)。三个内置技能和本地 `pptx` 快照未记录确切版本，请按目标版本另行核对许可。
 
 如果只需要可复制的本地 PDF 技能，可另查看 [OpenAI Skills 的公开 PDF 版本](https://github.com/openai/skills/tree/main/skills/.curated/pdf)及其目录内许可；它不是本清单记录的产品插件快照。
