@@ -28,13 +28,12 @@
 
 <a name="documents"></a>
 
-## 文档与汇报（7）
+## 文档与汇报（6）
 
 | 技能 ID | 用途 | 获取入口 |
 |:---|:---|:---|
 | `documents:documents` | 创建和编辑 Word 文档 | Documents |
 | `pdf:pdf` | 读取和生成 PDF | PDF |
-| `pptx` | 创建、编辑和检查 PowerPoint 文件；本地受限快照仅提供上游安装索引 | [查看上游](https://github.com/anthropics/skills/tree/main/skills/pptx) |
 | `presentations:Presentations` | 创建和编辑演示文稿 | Presentations |
 | `spreadsheets:Spreadsheets` | 创建和编辑电子表格文件 | Spreadsheets |
 | `spreadsheets:excel-live-control` | 控制已连接的 Excel 会话 | Spreadsheets |
@@ -129,8 +128,9 @@
 - Google Drive 的插件元数据标为 MIT。清单保留官方安装入口，未把本地连接器缓存作为独立软件包发布。
 - PDF、Presentations、Spreadsheets 当前快照的许可正文未核实，部分功能还依赖产品提供的运行时。
 - `review-agent`、`create-statusline` 和 `match-settings-to-the-task` 的安装目录中没有找到单独的再分发许可。
-- 本地 `pptx/LICENSE.txt` 明确限制复制、衍生及向第三方分发；当前公开上游的许可与本地快照不能直接等同，因此本合集只索引安装来源，不复制本地文件。
 
-这些说明仅适用于清单对应的安装快照。已记录的版本与来源见 [catalog.json](../catalog.json)。三个内置技能和本地 `pptx` 快照未记录确切版本，请按目标版本另行核对许可。
+这些说明仅适用于清单对应的安装快照。已记录的版本与来源见 [catalog.json](../catalog.json)。三个内置技能未记录确切版本，请按目标版本另行核对许可。
+
+需要在本地制作演示文稿时，可按[安装指南](../docs/setup.md)单独安装 `pptx`。合集收录的是 [Anthropic 在提交 719bc4d7 公开的版本](https://github.com/anthropics/skills/tree/719bc4d770751e89b8937629f83a2f87bcdef070/skills/pptx)，随附 [Apache 2.0 许可证](../skills/pptx/LICENSE.txt)。旧受限快照未纳入合集。
 
 如果只需要可复制的本地 PDF 技能，可另查看 [OpenAI Skills 的公开 PDF 版本](https://github.com/openai/skills/tree/main/skills/.curated/pdf)及其目录内许可；它不是本清单记录的产品插件快照。

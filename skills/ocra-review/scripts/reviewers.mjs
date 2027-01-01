@@ -3,7 +3,7 @@
 import { appendFileSync, readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { join } from "node:path";
-const { z } = createRequire(join(process.env.LOCALAPPDATA, "Programs", "Ocra", "0.32.1", "package.json"))("zod");
+const { z } = createRequire(join(process.env.LOCALAPPDATA, "Programs", "Ocra", "0.33.1", "package.json"))("zod");
 const input = JSON.parse(readFileSync(new URL("./inputs.json", import.meta.url), "utf8"));
 const files = new Set([...input.targets, ...input.context]);
 const common = [

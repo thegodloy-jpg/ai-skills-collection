@@ -16,7 +16,7 @@ sys.path.insert(0, str(HERE))
 from snapshot import collect, materialize
 import methods
 
-VERSION = "0.32.1"
+VERSION = "0.33.1"
 PREFIX = Path(os.environ["LOCALAPPDATA"]) / "Programs" / "Ocra" / VERSION
 CLI = PREFIX / "node_modules/@open-cr-agent/cli/dist/main.js"
 NATIVE = PREFIX / "node_modules/@openai/codex-win32-x64/vendor/x86_64-pc-windows-msvc/bin/codex.exe"

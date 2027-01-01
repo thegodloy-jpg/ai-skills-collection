@@ -25,6 +25,7 @@ python install.py --skills long-task-review
 
 | 其他选择 | 命令 |
 |---|---|
+| 安装 PowerPoint 制作与检查工具 | `python install.py --skills pptx` |
 | 一次安装多个技能 | `python install.py --skills grill-me frontend-design` |
 | 安装推理与文档两类技能 | `python install.py --category inference documents` |
 | 安装全部可分发技能 | `python install.py --all` |
@@ -83,11 +84,14 @@ $technical-doc-workflow 将定稿按参考模板转为 Word
 
 | 技能 | 运行前准备 |
 |---|---|
+| [pptx](../skills/pptx/SKILL.md) | 新建演示文稿需 Node.js 和 `pptxgenjs`。提取文字、生成缩略图和检查文件需 `python-pptx`、`Pillow`、`defusedxml`、`lxml`。按指南编辑模板时需 `zip`，渲染预览需 LibreOffice 的 `soffice` 和 Poppler 的 `pdftoppm`。 |
 | [html-ppt-report](../skills/html-ppt-report/SKILL.md) | 生成可编辑 PPT 需 `python-pptx>=1.0`。检查 HTML 需 Python Playwright 和 Chromium，检查 PDF 需 PyMuPDF。使用 PowerPoint 或 LibreOffice 渲染幻灯片。 |
 | [technical-doc-workflow](../skills/technical-doc-workflow/SKILL.md) | 默认先修改 Markdown，明确要求后再转 Word。检查 Markdown 需 `markdown-it-py`。转换另需 `python-docx`、`Pillow` 和 `lxml`，检查排版还需 Word 或相应渲染环境。 |
-| [drawio](../skills/drawio/SKILL.md) | 按所选流程准备 Draw.io MCP 服务或 CLI。 |
+| [drawio](../skills/drawio/SKILL.md) | 可用随附的离线参考直接编写 XML，生成可编辑的 `.drawio` 文件。转换 Mermaid、应用 ELK 布局或导出 PNG、SVG、PDF 时需 draw.io 桌面版 CLI。生成编辑器链接的示例使用 Node.js，链接包含完整图示内容。 |
 | [imagegen](../skills/imagegen/SKILL.md) | 使用客户端的图片工具，或为脚本配置所需的 OpenAI API 凭据。安装时不会调用 API。 |
 | [chat-context-archiver](../skills/chat-context-archiver/SKILL.md) | 归档脚本需要 PowerShell。 |
+
+本合集的 `pptx` 取自 [Anthropic 的固定版本 719bc4d7](https://github.com/anthropics/skills/tree/719bc4d770751e89b8937629f83a2f87bcdef070/skills/pptx)，随附 [Apache 2.0 许可证](../skills/pptx/LICENSE.txt)。旧版受限快照未收录。安装器只复制技能文件，所需的 Python 包、npm 包和桌面程序需另行准备。
 
 `humanizer-zh`、`presentation-design` 和 `caveman` 的内容指导可独立使用。仓库未附带 Caveman CLI 和运行时。`life-decision-guide` 还需本地或联网读取 [HowToLiveBetter](https://github.com/eternity4719/HowToLiveBetter) 正文。
 
@@ -99,12 +103,12 @@ $technical-doc-workflow 将定稿按参考模板转为 Word
 | [playwright](../skills/playwright/SKILL.md) | 准备 Node.js、npm 和 npx。默认包装脚本需要 Bash，Windows 可用 Git Bash 或 WSL，自定义安装位置时调整 `PWCLI`。已全局安装 `playwright-cli` 时也可直接运行，无需包装脚本。 |
 | GitHub / GitLab 工作流 | 按平台准备 `gh` 或 `glab`，并确认账号具备目标仓库权限。 |
 | [long-task-review](../skills/long-task-review/references/usage.md) | 可用 `--local-result` 导入本地审查结论。外部审查需要任务授权、Claude Code 和自行配置的 DeepSeek 接口。只记录任务可单独安装 `long-task-control`。 |
-| [ocra-review](../skills/ocra-review/SKILL.md) | 需 Windows x64、Python 3.12、Git 和 Node.js。默认使用 `%ProgramFiles%\nodejs\node.exe`，也可将 `OCRA_NODE` 设为可信的绝对路径。运行时配置见下方。 |
+| [ocra-review](../skills/ocra-review/SKILL.md) | 需 Windows x64、Python 3.12、Git 和 Node.js 22.19 或更高版本。默认使用 `%ProgramFiles%\nodejs\node.exe`，也可将 `OCRA_NODE` 设为可信的绝对路径。运行时配置见下方。 |
 
 <details>
 <summary>Ocra 的固定版本与运行环境检查</summary>
 
-在 `%LOCALAPPDATA%\Programs\Ocra\0.32.1` 下准备 `@open-cr-agent/cli@0.32.1`、`zod`、`@modelcontextprotocol/sdk` 和独立的 `@openai/codex-win32-x64`（Codex CLI 0.180.0）。
+在 `%LOCALAPPDATA%\Programs\Ocra\0.33.1` 下单独准备运行环境。该版本使用 `@open-cr-agent/cli@0.33.1`、`@modelcontextprotocol/sdk@1.32.2` 和 `zod`（本次核对为 4.6.7）。独立的 Codex CLI 0.180.0 使用 npm 别名 `@openai/codex-win32-x64@npm:@openai/codex@0.180.0-win32-x64`。请确认这些包可以从该目录的 `node_modules` 加载。
 
 登录后，先在同一个 `CODEX_HOME`（默认 `~/.codex`）下启动 Codex 并刷新模型列表。检查环境时，脚本会读取该目录的 `models_cache.json`，其中至少要有一个 `visibility` 为 `list` 的模型。确认后在仓库根目录执行检查。
 

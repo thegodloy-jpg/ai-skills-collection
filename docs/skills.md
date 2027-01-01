@@ -58,14 +58,15 @@
 
 <a name="documents"></a>
 
-## 文档与汇报（4）
+## 文档与汇报（5）
 
 `python install.py --category documents --dry-run`
 
 | 技能 | 什么时候用 | 自动补齐 |
 |:---|:---|:---|
-| [`drawio`](../skills/drawio/SKILL.md) | 创建、编辑与导出 Draw.io 图示 | — |
+| [`drawio`](../skills/drawio/SKILL.md) | 编写 Draw.io XML 图示，按需使用桌面版命令行导出 | — |
 | [`html-ppt-report`](../skills/html-ppt-report/SKILL.md) | 制作离线 HTML 汇报页和同版式可编辑 PPT，校验内容与版式 | — |
+| [`pptx`](../skills/pptx/SKILL.md) | 创建、编辑和检查 PowerPoint 演示文稿，提取正文并应用主题 | — |
 | [`presentation-design`](../skills/presentation-design/SKILL.md) | 演示内容的结构、表达与设计评估 | — |
 | [`technical-doc-workflow`](../skills/technical-doc-workflow/SKILL.md) | 完善 Markdown 技术文档与问题分析报告，按需转 Word 并检查排版 | — |
 

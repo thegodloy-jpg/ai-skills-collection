@@ -8,14 +8,14 @@
 
 <!-- catalog:start -->
 
-**87 项技能** · **38 项可安装** · **49 项仅索引** · **10 个分类**
+**87 项技能** · **39 项可安装** · **48 项仅索引** · **10 个分类**
 
 | 使用场景 | 分类 ID | 可安装 | 仅索引 |
 |:---|:---|---:|---:|
 | [推理部署与性能优化](docs/skills.md#inference) | `inference` | [6](docs/skills.md#inference) | — |
 | [软件工程与代码审查](docs/skills.md#engineering) | `engineering` | [10](docs/skills.md#engineering) | [1](external/README.md#engineering) |
 | [长任务与协作](docs/skills.md#workflow) | `workflow` | [3](docs/skills.md#workflow) | — |
-| [文档与汇报](docs/skills.md#documents) | `documents` | [4](docs/skills.md#documents) | [7](external/README.md#documents) |
+| [文档与汇报](docs/skills.md#documents) | `documents` | [5](docs/skills.md#documents) | [6](external/README.md#documents) |
 | [浏览器与自动化](docs/skills.md#browser) | `browser` | [2](docs/skills.md#browser) | [2](external/README.md#browser) |
 | [学习与知识管理](docs/skills.md#knowledge) | `knowledge` | [3](docs/skills.md#knowledge) | — |
 | [通用辅助](docs/skills.md#general) | `general` | [4](docs/skills.md#general) | [5](external/README.md#general) |

@@ -3,9 +3,9 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
-const pkg = join(process.env.LOCALAPPDATA, "Programs", "Ocra", "0.32.1", "node_modules", "@open-cr-agent", "cli");
+const pkg = join(process.env.LOCALAPPDATA, "Programs", "Ocra", "0.33.1", "node_modules", "@open-cr-agent", "cli");
 const load = file => import(pathToFileURL(join(pkg, "dist", file)));
-if (JSON.parse(readFileSync(join(pkg, "package.json"),"utf8")).version !== "0.32.1" ||
+if (JSON.parse(readFileSync(join(pkg, "package.json"),"utf8")).version !== "0.33.1" ||
     process.env.OCRA_CLOUD !== "off" || !process.env.OCRA_CODEX_BIN) {
   throw new Error("Unexpected Ocra runtime settings");
 }

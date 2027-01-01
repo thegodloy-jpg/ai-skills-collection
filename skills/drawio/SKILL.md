@@ -3,6 +3,8 @@ name: drawio
 description: Always use when user asks to create, generate, draw, or design a diagram, flowchart, architecture diagram, ER diagram, sequence diagram, class diagram, network diagram, mockup, wireframe, or UI sketch, or mentions draw.io, drawio, drawoi, .drawio files, or diagram export to PNG/SVG/PDF.
 ---
 
+**Modified 2027-01-01.** This offline adaptation of [JGraph Draw.io](https://github.com/jgraph/drawio-mcp) is distributed under [AGPL-3.0-only](LICENSE). It combines the original instructions from `a4515e4dc986e22d369551ac213399d6fb653bde` (Copyright 2025 JGraph Ltd, [Apache-2.0](LICENSE.txt)) with selected instructions and five references from `1c5568fb7c36876ab47f405d9fde7695dbb31fcd`. The two upstream network scripts are omitted.
+
 # Draw.io Diagram Skill
 
 Generate draw.io diagrams as native `.drawio` files. Author each diagram either as **Mermaid** (concise text that the draw.io desktop CLI converts and lays out for you) or as **draw.io XML** directly. Optionally auto-layout XML-authored diagrams with **ELK**, export to PNG/SVG/PDF with the diagram XML embedded (so the exported file stays editable in draw.io), or generate a browser URL that opens the diagram directly in the draw.io editor.
@@ -31,11 +33,11 @@ Every diagram becomes a native `.drawio` file first, then is delivered in the re
      ```bash
      drawio -x -f xml -o diagram.drawio diagram.mmd
      ```
-     Delete the `.mmd` afterward — the `.drawio` is the artifact. draw.io's Mermaid parser has already laid the diagram out, so no `--layout` is needed.
+     Keep user inputs intact. Clean up only a temporary Mermaid file you created after conversion succeeds — the `.drawio` is the artifact. draw.io's Mermaid parser has already laid the diagram out, so no `--layout` is needed.
    - **XML**: write the mxGraphModel XML to `diagram.drawio` (see [XML format](#xml-format)). Optionally apply an ELK layout (see [ELK layout for XML](#elk-layout-for-xml)).
 2. **Deliver** (identical for both sources):
    - *(no format)* → keep `diagram.drawio` and open it.
-   - **png / svg / pdf** → export from the `.drawio` with embedded XML, then delete the source `.drawio`:
+   - **png / svg / pdf** → export from the `.drawio` with embedded XML, keeping existing source files:
      ```bash
      drawio -x -f png -e -b 10 -o diagram.drawio.png diagram.drawio
      ```
@@ -100,9 +102,7 @@ Skip it after a flow/tree preset — those already route their edges.
 
 ## Mermaid syntax reference
 
-When authoring Mermaid, fetch and follow the shared Mermaid reference (all supported diagram types plus flowchart styling — `style`, `classDef`, `linkStyle`):
-
-https://raw.githubusercontent.com/jgraph/drawio-mcp/main/shared/mermaid-reference.md
+Use the local [Mermaid syntax reference](references/mermaid-reference.md) for supported diagram types, flowchart styling and layout.
 
 Match the language of the diagram labels to the user's language.
 
@@ -133,15 +133,6 @@ PNG, SVG, and PDF all support `--embed-diagram` — the exported file contains t
 
 When the user requests `url` format, generate a draw.io URL that opens the diagram directly in the browser editor at `app.diagrams.net` — no draw.io Desktop required to *view* it. (Mermaid-authored diagrams still need the desktop CLI to convert to `.drawio` first; if no CLI is available, author the diagram as XML and build the URL from that.)
 
-### How it works
-
-1. The `.drawio` file is written to disk as usual (gives the user a persistent local copy they can re-edit)
-2. The XML is compressed with Node.js's built-in `zlib` and base64-encoded
-3. The result is embedded in a `https://app.diagrams.net/#create=...` URL
-4. The URL is opened in the default browser
-
-This uses only Node.js built-in modules (`zlib`, `child_process`) — no external dependencies.
-
 ### URL generation
 
 Run this `node -e` one-liner to read the `.drawio` file and print the URL (replace `DIAGRAM.drawio` with the actual filename):
@@ -152,12 +143,9 @@ const fs = require("fs");
 const zlib = require("zlib");
 const xml = fs.readFileSync(process.argv[1], "utf8");
 const compressed = zlib.deflateRawSync(encodeURIComponent(xml)).toString("base64");
-const payload = encodeURIComponent(JSON.stringify({ type: "xml", compressed: true, data: compressed }));
-console.log("https://app.diagrams.net/?grid=0&pv=0&border=10&edit=_blank#create=" + payload);
+console.log("https://app.diagrams.net/?grid=0&pv=0&border=10&edit=_blank#R" + encodeURIComponent(compressed));
 ' "DIAGRAM.drawio")
 ```
-
-The URL format matches the MCP Tool Server. Node.js's `zlib.deflateRawSync` and `pako.deflateRaw` both implement RFC 1951 and produce identical output, so URLs from either source are interchangeable.
 
 ### Opening the URL
 
@@ -168,7 +156,7 @@ The URL format matches the MCP Tool Server. Node.js's `zlib.deflateRawSync` and 
 | WSL2 | Write a temp `.url` file, open via `cmd.exe` (see below) |
 | Windows (native) | Write a temp `.url` file, open via `start` (see below) |
 
-**Why the `.url` workaround on Windows/WSL2?** `cmd.exe`'s `start` command treats `&` as a command separator and strips everything after `#` in URLs. The diagram payload lives in the `#create=...` fragment, so passing the URL directly causes it to be silently lost. A `.url` shortcut file preserves the URL intact.
+**Why the `.url` workaround on Windows/WSL2?** `cmd.exe`'s `start` command treats `&` as a command separator and strips everything after `#` in URLs. The diagram payload lives in the `#R...` fragment, so passing the URL directly causes it to be silently lost. A `.url` shortcut file preserves the URL intact.
 
 **macOS / Linux example:**
 
@@ -194,7 +182,7 @@ TMPFILE=$(node -e '
 const fs = require("fs");
 const os = require("os");
 const path = require("path");
-const p = path.join(os.tmpdir(), "drawio.url");
+const p = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "drawio-")), "drawio.url");
 fs.writeFileSync(p, "[InternetShortcut]\r\nURL=" + process.argv[1] + "\r\n");
 process.stdout.write(p);
 ' "$URL")
@@ -267,19 +255,17 @@ for KEY in 'HKCU\Software\Microsoft\Windows\CurrentVersion\Uninstall' \
 done
 ```
 
-#### macOS
+#### macOS and Linux
+
+- **Linux (native)**: `drawio`, typically on PATH via snap/apt/flatpak — confirm with `which drawio`
+- **macOS**: this prints the first of `drawio` on PATH (Homebrew), `/Applications`, the per-user `~/Applications` and Spotlight, or nothing if draw.io is absent:
 
 ```bash
-/Applications/draw.io.app/Contents/MacOS/draw.io
+{ command -v drawio; ls /Applications/draw.io.app/Contents/MacOS/draw.io ~/Applications/draw.io.app/Contents/MacOS/draw.io
+  mdfind "kMDItemCFBundleIdentifier == 'com.jgraph.drawio.desktop'" | sed 's|$|/Contents/MacOS/draw.io|'; } 2>/dev/null | head -1
 ```
 
-#### Linux (native)
-
-```bash
-drawio   # typically on PATH via snap/apt/flatpak
-```
-
-Use `which drawio` to confirm it is on PATH.
+Call the binary inside the `.app`: a copy or symlink outside it dies with `Unable to find helper app`.
 
 #### Windows (native, non-WSL2)
 
@@ -308,7 +294,7 @@ $c | Where-Object { $_ -and (Test-Path $_) } | Select-Object -First 1
 From a bash or cmd shell, run it with:
 
 ```bash
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File find-drawio.ps1
+powershell.exe -NoProfile -File find-drawio.ps1
 ```
 
 Quote the resulting path on every call — it almost always contains spaces:
@@ -362,6 +348,8 @@ Key flags:
 
 ### Opening the result
 
+When working inside VS Code with the Draw.io Integration extension already installed, you can open editable diagrams in an editor tab. Use the platform viewer for PDFs and explicit URL output.
+
 | Environment | Command |
 |-------------|---------|
 | macOS | `open <file>` |
@@ -381,12 +369,9 @@ cmd.exe /c start "" "$(wslpath -w diagram.drawio)"
 
 ## File naming
 
-- Use a descriptive filename based on the diagram content (e.g., `login-flow`, `database-schema`)
-- Use lowercase with hyphens for multi-word names
-- When authoring Mermaid, write it to a matching `.mmd` file, convert to `.drawio`, then delete the `.mmd` — the `.drawio` is the artifact
-- For export, use double extensions: `name.drawio.png`, `name.drawio.svg`, `name.drawio.pdf` — this signals the file contains embedded diagram XML
-- After a successful export, delete the intermediate `.drawio` file — the exported file contains the full diagram
-- For `url` mode, keep the `.drawio` file (no double extension) — the URL is a view/edit handle and the local file is the persistent copy
+- Use a descriptive, lowercase, hyphenated name based on the content (e.g., `login-flow`, `database-schema`)
+- Exports use double extensions — `name.drawio.png`, `name.drawio.svg`, `name.drawio.pdf` — to signal the embedded diagram XML
+- For `url` mode, the local copy is a plain `.drawio` file (no double extension)
 
 ## XML format
 
@@ -401,7 +386,6 @@ Every diagram must have this structure:
   <root>
     <mxCell id="0"/>
     <mxCell id="1" parent="0"/>
-    <!-- Diagram cells go here with parent="1" -->
   </root>
 </mxGraphModel>
 ```
@@ -412,12 +396,13 @@ Every diagram must have this structure:
 - **Cells inside a container** use `parent="<container_id>"` and coordinates relative to that container
 - **Edges belong to the innermost container that holds BOTH endpoints** — same container (at any nesting depth) → that container's id; one end outside every container → `parent="1"`. An auto-layout reads an edge's coordinates in its parent's frame, so an edge parked further out than its endpoints is laid out in the wrong place
 
-(The example above uses an XML comment only to point out where cells go — never emit comments in real output; see [XML well-formedness](#critical-xml-well-formedness).)
+### Check the new diagram before layout or export
+
+Validate the output as XML. Remove stray prose or code fences from the generated draft. Escape literal angle brackets and ampersands in attribute values. Check that layer 1 has parent 0 and each edge includes a child `<mxGeometry relative="1" as="geometry" />`. Fix only the generated draft and preserve any user-provided source.
 
 ## XML reference
 
-For the complete draw.io XML reference including common styles, edge routing, containers, layers, tags, metadata, dark mode colors, and XML well-formedness rules, fetch and follow the instructions at:
-https://raw.githubusercontent.com/jgraph/drawio-mcp/main/shared/xml-reference.md
+Use the local [XML essentials](references/xml-essentials.md) for simple diagrams. For layers, tables, placeholders and routing, see the [full XML reference](references/xml-reference.md), [style guide](references/style-reference.md) and [schema](references/mxfile.xsd). These are offline format references. Ignore server-only tools described in them. Use the desktop CLI for layout and prefer local fonts and shapes.
 
 ## Troubleshooting
 
@@ -432,7 +417,7 @@ https://raw.githubusercontent.com/jgraph/drawio-mcp/main/shared/xml-reference.md
 | Edges not rendering | Edge mxCell is self-closing (no child mxGeometry element) | Every edge must have `<mxGeometry relative="1" as="geometry" />` as a child element |
 | File won't open after export | Incorrect file path or missing file association | Print the absolute file path so the user can open it manually |
 | `GPU process isn't usable. Goodbye.` during convert/layout/export | Electron cannot start a GPU process — typical on Windows remote-desktop sessions, VMs, and CI runners. The `os_crypt` / `Failed to decrypt` lines printed before it are unrelated noise | Retry the same command with `--disable-gpu` added; draw.io Desktop's own `--disable-acceleration` switch has the same effect |
-| Browser opens with empty diagram in `url` mode | `cmd.exe` stripped the `#create=...` fragment | Use the `.url` temp-file workaround on Windows/WSL2 (see [Opening the URL](#opening-the-url)) — never pass the URL directly to `cmd.exe /c start` |
+| Browser opens with empty diagram in `url` mode | `cmd.exe` stripped the `#R...` fragment | Use the `.url` temp-file workaround on Windows/WSL2 (see [Opening the URL](#opening-the-url)) — never pass the URL directly to `cmd.exe /c start` |
 | URL is too long for the browser | Very large diagram exceeds browser URL length limit | Fall back to writing the `.drawio` file and opening it locally |
 
 ## CRITICAL: XML well-formedness

@@ -1,5 +1,6 @@
 """Exercise local installation in temporary directories only."""
 
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -46,7 +47,7 @@ class InstallTests(unittest.TestCase):
             self.assertNotIn("html-ppt-report", detail.stdout)
             result = self.run_cli(home, "--search", "PpTx")
             self.assertEqual(result.returncode, 0, result.stderr)
-            self.assertIn("[仅索引] pptx", result.stdout)
+            self.assertIn("[可安装] pptx", result.stdout)
             filtered = self.run_cli(home, "--search", "PpTx", "--category", "inference")
             self.assertEqual(filtered.returncode, 0, filtered.stderr)
             self.assertIn("未找到", filtered.stdout)
@@ -237,10 +238,32 @@ class InstallTests(unittest.TestCase):
             )
             self.assertTrue((destination / "perf-benchmark" / "scripts" / "build_perf_xlsx.ps1").is_file())
 
-    def test_restricted_pptx_snapshot_is_not_copied(self):
+    def test_pptx_installs_pinned_apache_snapshot_with_its_tools(self):
+        entry = next(e for e in self.catalog["skills"] if e["id"] == "pptx")
+        self.assertEqual(entry["distribution"], "bundled")
+        self.assertEqual(entry["source"]["ref"], "719bc4d770751e89b8937629f83a2f87bcdef070")
+        self.assertEqual(entry["license"], "Apache-2.0")
         with tempfile.TemporaryDirectory() as temporary:
             destination = Path(temporary) / "skills"
             result = self.run_installer(destination, "--skills", "pptx")
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual({path.name for path in destination.iterdir()}, {"pptx"})
+            root = destination / "pptx"
+            installed = {
+                path.relative_to(root).as_posix(): hashlib.sha256(path.read_bytes()).hexdigest()
+                for path in root.rglob("*") if path.is_file()
+            }
+            self.assertEqual(installed, entry["files_sha256"])
+            self.assertEqual(installed["LICENSE.txt"],
+                             "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd")
+            self.assertIn("scripts/slide_text.py", installed)
+            self.assertIn("scripts/apply_theme.js", installed)
+            self.assertIn("scripts/office/validate.py", installed)
+
+    def test_restricted_documents_plugin_is_not_copied(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            destination = Path(temporary) / "skills"
+            result = self.run_installer(destination, "--skills", "documents:documents")
             self.assertEqual(result.returncode, 1)
             self.assertIn("requires official installation", result.stderr)
             self.assertFalse(destination.exists())

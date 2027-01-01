@@ -16,7 +16,7 @@ Six intensity levels:
 |-------|-------------|
 | `lite` | Drop filler/hedging. Sentences stay full. Professional but tight. |
 | `full` | Default. Drop articles, fragments OK, short synonyms. |
-| `ultra` | Bare fragments. Abbreviations (DB, auth, fn). Arrows for causality. |
+| `ultra` | Bare fragments. Preserve exact technical terms. No invented abbreviations or causal arrows. |
 | `wenyan-lite` | Classical Chinese register, light compression. |
 | `wenyan-full` | Maximum 文言文 compression. |
 | `wenyan-ultra` | Extreme classical compression. |
@@ -54,6 +54,6 @@ Caveman (ultra):
 ## See also
 
 - [`SKILL.md`](./SKILL.md): full LLM-facing instructions
-- [Caveman README](https://github.com/JuliusBrussee/caveman/blob/c5c726eb6c838c476b2f92bbc87e9e732a27992b/README.md): repo overview, install, benchmarks
+- [Caveman README](https://github.com/JuliusBrussee/caveman/tree/95227c7c981aa64e97c2398cb3d704e2612fe4b7): repo overview, install, benchmarks
 
-<!-- Collection change: the overview link points to the upstream revision. -->
+This local adaptation retains six modes in one skill. Project and user settings take precedence. On Codex, invoke $caveman with the desired mode.
